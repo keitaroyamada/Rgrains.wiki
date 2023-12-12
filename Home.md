@@ -1,7 +1,9 @@
 Welcome to the Rgrains wiki!
 
 # Rgrains
-![Rgrains](docs/binarised.png)
+
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/1b86cd8b-ebb0-4097-a318-6111d179a578 width="500" >
+
 
 ## 1. Introduction
 The shape of particles is one of the essential pieces of information for understanding their characteristics. It is utilised in various fields, such as powder engineering, sedimentology and etc. Because the shape and size of a particle are strongly related to its behaviour and their history, these are treated as crucial information in sedimentology.　　
@@ -30,13 +32,13 @@ $$Roundness = \left({1 \over n} \sum_{k=1}^n r_k \right)/R_{max}$$
 
 where $R_{max}$ is the radious of maximum inscribed circle, $n$ is number of corners in the circumference and $r_i$ is the radious of $i$ th corner concaveture.
 
-![roundness model](https://github.com/keitaroyamada/RoundnessForAI/assets/146403785/0a3172fc-6112-4394-b69b-33ba2825e3aa)
+<img src=https://github.com/keitaroyamada/RoundnessForAI/assets/146403785/0a3172fc-6112-4394-b69b-33ba2825e3aa width="300" >
 
-red: maximum inscribed circle
+**red**: maximum inscribed circle
 
-orange: corner convex curve
+**orange**: corner convex curve
 
-green: small circles that fits in the corner concaveture
+**green**: small circles that fits in the corner convex curve
 
 #### 2.2.2. Calculation
 Rgrains calculates "Roundness" using the modified [program](https://jp.mathworks.com/matlabcentral/fileexchange/60651-particle-roundness-and-sphericity-computation) of [Zheng & Hryciw (2015)](https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192). See link for details. Briefly, the critical process is divided into three parts:  
@@ -77,15 +79,14 @@ The Rgrains has three versions: CUI and GUI(exective format and matapp format).
 
 ---
 ## 5. Usage
-The Rgrains has three versions: CUI and GUI(exective format and matapp format). Rgains is encapsulated by object-oriented. Both versions depend on this encapsulated core process of "rcalculator". The usage of each version is as follows.
+The Rgrains has three versions: CUI and GUI(executive format and Matlab app format). Rgains is encapsulated by object-oriented. Both versions depend on this encapsulated core process of "rcalculator". The usage of each version is as follows.
 
 ### 5.1. CUI version
 Rgains is encapsulated by object-oriented. The simple usage is shown in the example code in the link below. Below is an explanation of this example.
 
-[simple_example.m](https://github.com/keitaroyamada/Rgrains/blob/5f6a46785e832ffa46798b60db9925339448d1b3/Simple_example.m)
 
 #### 5.1.1. make Rgrains instance
-First, it must be create Rgrains instance, because Rgrains is encapsulated.Creating an instance of MATLAB is simple as follows
+First, it must be create Rgrains instance, because Rgrains is encapsulated. Creating an instance of MATLAB is simple as follows
 
 ```
 %make instance
@@ -107,7 +108,7 @@ figure
 imshow(rgrains.im_in)
 title('Input image')
 ```
-<img src="test_data/test1.jpg" width="500" >
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/80caef1e-301e-48b6-88e6-65e92a8c2347 width="500" >
 
 #### 5.1.3. binarise
 Rgains requires binarisation to measure particle shape. Binarisation depends on "[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)". Binarisation is performed adaptively by imbinarize by default settings, but depending on the contrast of the image, it may not reproduce the particle edges. You should always check the binarised image for the best settings for each image. Binarisation is able to be controlled using "opts_binarise". The binarised image is stored in "im_bw" property.
@@ -133,7 +134,7 @@ subplot(1,2,2)
     imshow(rgrains.im_bw)
     title('Binarised image')
 ```
-<img src="test_data/results/test1_BW.jpg" width="500" >
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/a384c96c-6686-41e0-b894-1d6ad4490133 width="500" >
 
 The supported options are as follows.
 - *'upconvert'* ["true", "false" (default: "true")] (heavy option)  
@@ -168,6 +169,9 @@ f = uifigure();
 rgrains.calcRoundness(f);
 close(f)
 ```
+
+<img src= width="500" >
+
 The supported options are as follows.
 - *'trace_precision'* [0-1 (default: 0.0600)]  
 Parameters required to make a discrete edge composed of pixels a smooth function. See link for more information.
@@ -188,6 +192,8 @@ The circumscribed circle diameter to be normalised. It is recommended to use a v
 The calculated results are stored in "rprops" property but no direct access is required to view and export the results. To get the general results, please use "makeResultImage", "makeResultTable"  and "makeSummaryImage" methods. 
 
 __*"makeResultImage"*__
+Draws an extracted edges or fitted circle on the image.
+
 ```
 %show results
 rgrains.opts_plot = struct ('base_image','original',...
@@ -201,11 +207,9 @@ rgrains.opts_plot = struct ('base_image','original',...
 figure
 rgrains.makeResultImage(gca);
 ```
-<img src="test_data/results/test1_fitted_No.jpg" width="500" >
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/27a5e40b-d28c-4e17-9588-8d8fd3384a9e width="500" >
 
 The supported options are as follows.
-- *"makeResultImage"*  
-Draws an extracted edges or fitted circle on the image. The supported options are as follows.
 - *'base_image'* ["original", "bw", (default: "original")]  
 Base image to be drawn.
 - *'colour_smoothed_particle_boundaries'* [(default: 'green')]  
@@ -225,11 +229,13 @@ Font of information text. The supported options are as follows.
 
 __*"makeResultTable"*__  
 Make table of results.
+
 ```
 %make results table
 results_table = rgrains.makeResultTable();
 ```
-<img src="test_data/results/test1_results.png" width="500" >
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/e984a8e0-7d27-4ad6-90fb-c2ed7b4099b7 width="500" >  
+
 
 __*"makeSummaryImage"*__  
 Draws an statistics information of results, such as histograms.
@@ -240,7 +246,7 @@ SS = get(0, 'ScreenSize');
 figure('visible','on','Position',[SS(1) SS(2) SS(3) SS(4)]);
 rgrains.makeSummaryImage(gca)
 ```
-<img src="test_data/results/test1_summary.png" width="500" >
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/73af26d3-eb1f-4ec8-916c-16c189ccd9ab width="500" >
 
 #### 5.1.6. export the results
 Writes the calculation results as files. The supported options are as follows.
@@ -282,11 +288,14 @@ All settings for Rgrains can be saved from [File > Save settings]. The setting f
 #### 5.2.1. Load image
 Images can be loaded from the load button at the top. Pressing the load button activates the file chooser, which allows you to select an image with the specified extension (e.g. jpg). The specified extension can be changed from [settings > Acquisition > image type].
 
-<img src="docs/original.png" width="500" >
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/4169f309-8550-4d94-a28c-07d06f300759 width="500" >
 
 #### 5.2.2. Binarise image
-Rgains requires binarisation to measure particle shape. Pressing the Binarise button to start binarisation. Binarisation depends on "[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)". Binarisation is performed adaptively by imbinarize by default setting of "Adaptive", but depending on the contrast of the image, it may not reproduce the particle edges. You should always check the binarised image for the best settings for each image. Binarisation is able to be controlled using  options.
+Rgains requires binarisation to measure particle shape. Pressing the Binarise button to start binarisation. Binarisation depends on "[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)". Binarisation is performed adaptively by imbinarize by default setting of "Adaptive", but depending on the contrast of the image, it may not reproduce the particle edges. You should always check the binarised image for the best settings for each image. Binarisation is able to be controlled using options.
 
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/c614b76d-1de2-45bc-aba7-7be88339816c width="500" >
+
+The supported options are as follows.
 - *'Particle_color'* ["Dark", "Bright" (default: "Dark")]  
 Specifies the relative brightness of particles in the image to distinguish between background and particles.
 - *'Method'* ['Adaptive', 'Otsu' (default: "Adaptive")]  
@@ -304,10 +313,10 @@ To reduce the effects of image jaggies, Rgrains stretch(x2) and interpolate the 
 - *'Settings > Binarisation > ignore particles on borders'* ["true", "false" (default: "false")]  
 Specifies whether to exclude particles that are located at the boundaries of the image from which the overall shape cannot be extracted.
 
-<img src="docs/binarised.png" width="500" >
-
 #### 5.2.3. Calculate Roundness
 Roundness is calculated from the binarised image. Press the Analysis button to start calculate roundness and other parameters. See Methods of measuremnt and calculation for calculation detail methods and reference. Particularly,trace_precision, corner_sensitivity and circle_precisio are critical parameters for culculating roundness of the paticles. Therefore, these parameters must be carefully determined using support tools ([RoundnessForAi](https://github.com/keitaroyamada/RoundnessForAI)). 
+
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/bb4eea74-d786-4555-92cf-cae5abe05e92 width="500" >
 
 The supported options are as follows.
 - *'Trace precision'* [0-1 (default: 0.0600)]  
@@ -322,11 +331,13 @@ Too large a difference in particle size can affect calculation performance and r
 - *'PCD threshold'* [0-Inf (default: 200)] ($pix$)  
 The circumscribed circle diameter to be normalised. It is recommended to use a value of at least 200pix for the diameter of the circumscribed circle.
 
-![analysing](docs/analysing.png)
-
 
 #### 5.2.4. Export results
-To writes the calculation results as files, please press the "Export" button. The supported options are as follows.
+To writes the calculation results as files, please press the "Export" button. 
+
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/1b86cd8b-ebb0-4097-a318-6111d179a578 width="500" >
+
+The supported options are as follows.
 - *'Settings > Export > Save BW image'* ["true", "false", (default: "true")]  
 Save binarised image in jpeg.
 - :'Settings > Export > Save fitted image with Number'* ["true", "false", (default: "true")]  
@@ -342,10 +353,10 @@ Save results table in csv.
 - *'Settings > Export > Save settings'* ["true", "false", (default: "false")]  
 Save calculation settings in csv.
 
-![analysed](docs/analysed.png)
-
 #### 5.2.5. Batch process
 Click the '[Batch > Run from folder]' button to initiate the batch process. During this process, you need to specify the 'Source Folder' that contains the images and the 'Save Folder' for saving the results. The Rgrains software will then process all images with a specified extension in the source folder, following the predefined settings.
+
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/578d2860-bc88-4f39-96aa-e22c81a2e52c width="500" >
 
 ---
 ## 6. References
