@@ -359,7 +359,17 @@ Click the '[Batch > Run from folder]' button to initiate the batch process. Duri
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/578d2860-bc88-4f39-96aa-e22c81a2e52c width="500" >
 
 ---
-## 6. References
+## 6. Citation 
+An example of how to cite is shown below.
+- Rgrains (total method from original image)
+  - Yamada, K. (2023). Rgrains[Computer software]. https://github.com/keitaroyamada/Rgrains.
+  - We used the Rgrains (Version 5.0.0) to calculate the roundness.
+
+- Roundness calculation method from binarised images
+  - Zheng, J., & Hryciw, R. D. (2015). Traditional soil particle sphericity, roundness and surface roughness by computational geometry. Géotechnique, 65(6), 494-506. (https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192).
+
+---
+## 7. References
 - [Wadell (1932) Volume, Shape, and Roundness of Rock Particles](https://www.journals.uchicago.edu/doi/10.1086/623964)
 - [Krumbein (1941) Measurement and geological significance of shape and roundness of sedimentary particles](https://pubs.geoscienceworld.org/sepm/jsedres/article-abstract/11/2/64/94958/Measurement-and-geological-significance-of-shape)
 - [Zheng & Hryciw (2015) Traditional soil particle sphericity, roundness and surface roughness by computational geometry](https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192)
