@@ -187,6 +187,9 @@ Too large a difference in particle size can affect calculation performance and r
 - *'PCD_size'* [0-Inf (default: 200)] ($pix$)  
 The circumscribed circle diameter to be normalised. It is recommended to use a value of at least 200pix for the diameter of the circumscribed circle.
 
+![alpha](https://github.com/keitaroyamada/Rgrains/assets/146403785/6f678d63-717f-4b4e-979b-9ef5b780fac0)
+The variation in the α values and its results of edge tracing. α = 0.3: underfitted. α = 0.06: well fitted. α = 0.01: overfitted. Reducing the value of α allows for a more accurate reproduction of the contour. However, overly precise contours can also reflect particle textures, which adversely affects the fitting of small circles. It is important to select an appropriate parameter that reflects the particle shapes at the desired scale.
+
 
 #### 5.1.5. show the calculation results
 The calculated results are stored in "rprops" property but no direct access is required to view and export the results. To get the general results, please use "makeResultImage", "makeResultTable"  and "makeSummaryImage" methods. 
