@@ -1,4 +1,4 @@
-Welcome to the Rgrains wiki!
+Welcome to the Rgrains usage!
 
 # Rgrains
 
