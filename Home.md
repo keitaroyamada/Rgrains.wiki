@@ -172,6 +172,8 @@ close(f)
 ```
 
 The supported options are as follows.
+-*'calc_roundness'*, ["true", "false" (default: "true")]
+You can specify whether or not to calculate roundness. If not, Rgrains returns Circularity, MajorLength(cm), MinorLength(cm), Aspect ratio, and Area(cm2). In general, this is significantly faster than calculating Roundness.
 - *'trace_precision'* [0-1 (default: 0.0600)]  
 Parameters required to make a discrete edge composed of pixels a smooth function. See link for more information.
 [smooth](https://jp.mathworks.com/help/curvefit/smooth.html#mw_7695cbca-640d-4029-a239-81c9dd8192d0)
