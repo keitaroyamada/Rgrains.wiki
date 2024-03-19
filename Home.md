@@ -55,11 +55,11 @@ Rgrains calculates "Roundness" using the modified [program](https://jp.mathworks
 - Matlab > 9.13 
 - Image processing toolbox > 11.6
 - Curve Fitting Toolbox > 3.8
-- Statistics and Machine Learning Toolbox > 12.4
+- ~~Statistics and Machine Learning Toolbox > 12.4~~
+- ~~computer vision toolbox > 10.3~~
 
 ### 3.2. GUI version (executable file) 
 - Windows 10, 11 (Intel)
-- Mac Sonoma 14.1.1 (Apple M1)
 - Matlab Runtime (Rgrains includes this online installer)
 
 ---
