@@ -209,13 +209,17 @@ Draws an extracted edges or fitted circle on the image.
 
 ```
 %show results
-rgrains.opts_plot = struct ('base_image','original',...
-                            'colour_smoothed_particle_boundaries','green',...
-                            'colour_max_inscribed_circle', 'red',...
-                            'colour_corner_circles', 'cyan',...
-                            'colour_info_text', 'magenta',...
-                            'font', 'Arial',...
-                            'plot_info', 'Particlenumber');
+rgrains.opts_plot = struct('base_image','original',... %['original', 'bw']
+                           'colour_smoothed_particle_boundaries','magenta',...
+                           'thickness_smoothed_particle_boundaries',1.5,...
+                           'colour_max_inscribed_circle','red',...
+                           'thickness_max_inscribed_circle',1.5,...
+                           'colour_corner_circles','cyan',...
+                           'thickness_corner_circles',0.5,...
+                           'colour_info_text','yellow',...
+                           'font_size_info_text',15,...
+                           'font','Arial',...
+                           'plot_info','Particlenumber');
 
 figure
 rgrains.makeResultImage(gca);
@@ -225,20 +229,30 @@ rgrains.makeResultImage(gca);
 The supported options are as follows.
 - *'base_image'* ["original", "bw", (default: "original")]  
 Base image to be drawn.
-- *'colour_smoothed_particle_boundaries'* [(default: 'green')]  
+- *'colour_smoothed_particle_boundaries'* [(default: 'magenta')]  
 Colour of smoothed particle boundaries. The supported options are as follows.
 [plot_colours](https://jp.mathworks.com/help/matlab/creating_plots/specify-plot-colors.html)
+- *'thickness_smoothed_particle_boundaries'* [(default: 1.5)]
+Line thickness of particle boundaries.
 - *'colour_max_inscribed_circle'* [(default: 'red')]  
 Colour of the maximum inscribed circle.
+- *'thickness_max_inscribed_circle'* [(default: 1.5)]
+Line thickness of maximum inscribed circle.
 - *'colour_corner_circles'* [(default: 'cyan')]  
 Colour of corner small circles.
+- *'thickness_corner_circles'* [(default: 0.5)]
+Line thickness of corner circles.
 - *'plot_info'* ['Particlenumber', 'Roundness' (default: 'Particlenumber')]  
 Information to be drawn on the image.
-- *'colour_info_text'* [(default: 'magenta')]  
+- *'colour_info_text'* [(default: 'yellow')]  
 Colour of information text.
-- *'font'* [(default: 'Arial')]  
-Font of information text. The supported options are as follows.
+- *'font'* [(default: 'Arial')]
+Font of information text. The supported options depend on the user system. You can check the options as follows.
 [Fonts](https://jp.mathworks.com/help/matlab/ref/listfonts.html)
+- *'font_size_info_text'* [(default: 15)]
+Font size of information text.
+
+  
 
 __*"makeResultTable"*__  
 Make table of results.
@@ -344,8 +358,24 @@ Too large a difference in particle size can affect calculation performance and r
 - *'PCD threshold'* [0-Inf (default: 200)] ($pix$)  
 The circumscribed circle diameter to be normalised. It is recommended to use a value of at least 200pix for the diameter of the circumscribed circle.
 
+#### 5.2.4. Plot results
+Plot options such as line colours are in 'Settings > Plot'. By pressing the Replot button, you can replot the resulting figure according to your settings.
 
-#### 5.2.4. Export results
+The supported options are as follows:
+- *'Settings > Plot > Base image'* ["original", "bw" (default: "original")]  
+The results are plotted on this base image, where bw refers to the binarised image. 
+- *'Settings > Plot > Particle boundaries colour'* [(default: "magenta")]  
+Plotted line colour of particle boundaries.
+- *'Settings > Plot > Maximum inscribed circle colour'* [(default: "red")]  
+Plotted line colour of maximum inscribed circle.
+- *'Settings > Plot > Corner small circles colour'* [(default: "cyan")]  
+Plotted line colour of corner small circles.
+- *'Settings > Plot > Text colour'* [(default: "yellow")]  
+Plotted text colour.
+- *'Settings > Plot > Plot font'* [(default: "Arial")]  
+This option specifies the font for plotted text, with available options depending on the user's system.
+
+#### 5.2.5. Export results
 To writes the calculation results as files, please press the "Export" button. 
 
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/1b86cd8b-ebb0-4097-a318-6111d179a578 width="500" >
@@ -366,7 +396,7 @@ Save results table in csv.
 - *'Settings > Export > Save settings'* ["true", "false", (default: "false")]  
 Save calculation settings in csv.
 
-#### 5.2.5. Batch process
+#### 5.2.6. Batch process
 Click the '[Batch > Run from folder]' button to initiate the batch process. During this process, you need to specify the 'Source Folder' that contains the images and the 'Save Folder' for saving the results. The Rgrains software will then process all images with a specified extension in the source folder, following the predefined settings.
 
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/578d2860-bc88-4f39-96aa-e22c81a2e52c width="500" >
