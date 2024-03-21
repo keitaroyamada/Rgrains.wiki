@@ -82,7 +82,7 @@ Rgrainsには3つのバージョンが存在します。それぞれのインス
 RgrainsにはCUI版とGUI版があります。以下、それぞれの使い方について概説します。それぞれのインストール方法については、インストールの項目をご確認ください。
 
 ### 5.1. CUI版(Matlab code)
-Rgrainsはカプセル化されたクラスとして提供されます。簡単な使い方の例は、 **Simple_example.m** にあります。以下、この'Simple_example.m'を例に説明します。
+Rgrainsはカプセル化されたクラスとして提供されます。簡単な使い方の例は、 'Simple_example.m' にあります。以下、この'Simple_example.m'を例に説明します。
 
 #### 5.1.1. インスタンスの作成
 まず初めに、Rgrainsはカプセル化されたクラスとして提供されるため、Rgrainsのインスタンスを作成します。作成方法は以下の通りです。Rgrainsの機能は'rcalculator'に内包されます。
@@ -93,7 +93,7 @@ rgrains = rcalculator();
 ```
 
 #### 5.1.2. 画像の読み込み
-次に、インスタンスに解析する画像を読み込みます。画像の読み込みには **'loadImage()'** メソッドを使用します。読み込み可能な画像の形式は[imread](https://jp.mathworks.com/help/matlab/ref/imread.html)を参照して下さい。必要であれば、 **'uigetfile()'** 関数を使用することで、GUIで画像のパスを取得することができます。読み込んだ画像は、 **'im_in'** プロパティに保持されます。
+次に、インスタンスに解析する画像を読み込みます。画像の読み込みには **'loadImage()'** メソッドを使用します。読み込み可能な画像の形式は[imread](https://jp.mathworks.com/help/matlab/ref/imread.html)を参照して下さい。必要であれば、 'uigetfile()' 関数を使用することで、GUIで画像のパスを取得することができます。読み込んだ画像は、 **'im_in'** プロパティに保持されます。
 
 ```
 % 画像のパスを取得
@@ -137,68 +137,67 @@ subplot(1,2,2)
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/a384c96c-6686-41e0-b894-1d6ad4490133 width="500" >
 
 二値化のオプションは以下の通りです。
-- *'upconvert'* ["true", "false" (default: "true")] (heavy option)  
+- **'upconvert'** ["true", "false" (default: "true")] (heavy option)  
 画像のジャギーの影響を低減するため、画像を内挿し、二倍に拡大後、処理を行います。画像の拡大・内挿方法については、[imresize](https://jp.mathworks.com/help/matlab/ref/imresize.html)を参照してください。
-- *'particle_color'* ["Dark", "Bright" (default: "Dark")]  
+- **'particle_color'** ["Dark", "Bright" (default: "Dark")]  
 画像中の粒子の背景に対する相対的な明るさを指定します。例えば、背景が白、粒子が黒の場合、'Dark'をしています。
-- *'method'* ['Adaptive', 'Otsu' (default: "Adaptive")]  
+- **'method'** ['Adaptive', 'Otsu' (default: "Adaptive")]  
 二値化方法を指定します。二値化方法の詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。
-- *'adaptive_sensitivity'*, [0-1 (default: 0.35)]  
+- **'adaptive_sensitivity'**, [0-1 (default: 0.35)]  
 二値化に使用する閾値を指定できます。二値化の方法が'adaptive'の場合は感度、'otsu'の場合は閾値として指定できます。詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。
-- *'noise_thresholds'*[0-Inf (default: [490 Inf])] ($pix^2$)  
+- **'noise_thresholds'** [0-Inf (default: [490 Inf])] ($pix^2$)  
 粒子として検出する大きさの下限と上限を指定します。例えば、490-Infと指定した場合、 $490 pix^2$ 以下の粒子は無視されます。
-- *'ignore_particles_on_borders'* ["true", "false" (default: "true")]  
+- **'ignore_particles_on_borders'** ["true", "false" (default: "true")]  
 画像の縁辺部に係った粒子を無視するかを指定できます。画像の縁辺部に係った粒子は全体を撮影できていないために、正確な形状を測定することができません。基本的には'true'でよいかと思います。
 
 #### 5.1.4. 円磨度の計算
 円磨度やそのほかのパラメータは二値化された画像から計算されます。計測方法や計算方法の詳細については、手法の項目やや参考文献をご確認ください。円磨度の計算において、
-'trace_precision', 'corner_sensitivity', 'circle_precisio'はとくに重要なパラメータで、計算結果に大きな影響を与えます。したがって、これらのパラメータは慎重に決める必要があります。Adobe Illustorator用のサポートツールも用意していますので、ご活用ください[RoundnessForAi](https://github.com/keitaroyamada/RoundnessForAI)。 
+'trace_precision', 'corner_sensitivity', 'circle_precision'はとくに重要なパラメータで、計算結果に大きな影響を与えます。したがって、これらのパラメータは慎重に決める必要があります。Adobe Illustorator用のサポートツール（[RoundnessForAi](https://github.com/keitaroyamada/RoundnessForAI)）も用意していますので、ご活用ください。計算方法などの設定は、 **'opts_roundness'** プロパティから可能です。ここで設定したパラメータをもとに、 **'calcRoundness()'** メソッドを実行することで、円磨度の計算を実行できます。**'calcRoundness()'** メソッドは引数なしでも実行可能ですが、UIFigureハンドルを引数に取ることができ、引数がある場合は、UIFigure上にプログレスバーを表示します。
 
 ```
-%calculate roundness 
-rgrains.opts_roundness = struct('calc_roundness',true,...
-                                'trace_precision', 0.0600,...
-                                'corner_sensitivity', 0.0170,...
-                                'circle_precision', 0.9960,...
-                                'image_scale', 340,...
-                                'PCD_normarisation', true,...
-                                'PCD_size', 200);
+%　円磨度計算に必要なパラメータを設定
+rgrains.opts_roundness = struct(...
+                                'calc_roundness', true,...
+                               'trace_precision', 0.0600,...
+                            'corner_sensitivity', 0.0170,...
+                              'circle_precision', 0.9960,...
+                                   'image_scale', 340,...
+                             'PCD_normarisation', true,...
+                                      'PCD_size', 200);
 
-%with showing progressbar
+% 計算を実行(プログレスバー付き)
 f = uifigure();
 rgrains.calcRoundness(f);
 close(f)
 ```
 
-The supported options are as follows.
--*'calc_roundness'*, ["true", "false" (default: "true")]
-You can specify whether or not to calculate roundness. If not, Rgrains returns Circularity, MajorLength(cm), MinorLength(cm), Aspect ratio, and Area(cm2). In general, this is significantly faster than calculating Roundness.
-- *'trace_precision'* [0-1 (default: 0.0600)]  
-Parameters required to make a discrete edge composed of pixels a smooth function. See link for more information.
-[smooth](https://jp.mathworks.com/help/curvefit/smooth.html#mw_7695cbca-640d-4029-a239-81c9dd8192d0)
-- *'corner_sensitivity'* [0-1 (default: 0.0170)]  
-Sensitivity to detect convex corners from smooth contours.
-- *'circle_precision'* [0-1 (default: 0.9960)]  
-Fitting accuracy of the small circle that fits the detected convex corner.
-- *'image_scale'* [0-Inf (default: 340)] ($pix/cm$)  
-Rgrains returns results with dimensions such as area($cm^2$) and major axis($cm$) as well as dimensionless such as Roundness and aspect ratio. To give these results an actual length, it is necessary to give how many pixels 1 cm is.
-- *'PCD_normarisation'* ["true", "false" (default: "true")]  
-Too large a difference in particle size can affect calculation performance and results. To avoid this effect, normalise the particle image size using the particle's circumscribed circle diameter. This can be expected to improve fitting of small particles and speed up the process for large particles.
-- *'PCD_size'* [0-Inf (default: 200)] ($pix$)  
-The circumscribed circle diameter to be normalised. It is recommended to use a value of at least 200pix for the diameter of the circumscribed circle.
+円磨度計算に利用できるオプションは以下の通りです。
+- **'calc_roundness'**, ["true", "false" (default: "true")]  
+円磨度の計算を行うときは、'true'にします。円磨度の計算は非常に重い処理になります。このオプションを'false'にすると円磨度の計算をスキップし、長径やアスペクト比、面積、円形度のみを高速で計算することができます。
+- **'trace_precision'** [0-1 (default: 0.0600)]  
+ピクセルで構成された離散的な粒子の輪郭をLoess法でスムージングする際のパラメータです。例えば、0.06は全体の6%windowでスムーズ処理を行うことを意味しています。詳細については、[smooth](https://jp.mathworks.com/help/curvefit/smooth.html#mw_7695cbca-640d-4029-a239-81c9dd8192d0) をご確認ください。
+- **'Corner sensitivity'** [0-1 (default: 0.0170)]  
+スムージングされた輪郭から角となる凸部を検出する際の感度です。
+- **'Circle precision'** [0-1 (default: 0.9960)]  
+検出した凸部にフィットする小円を決定する際に使用する精度です。
+- **'Settings > Analysis > Apply PCD normarisation'** ["true", "false" (default: "true")]  
+処理する粒子のサイズが極端に違うと、結果や計算速度に影響が出ます。この影響を避けるため、各粒子の外接円の大きさに基づいで画像のリサイズして規格化し、その後円磨度を計算します。この処理により、小さな粒子のフィッティングの向上と、大きな粒子の計算速度の向上が見込めます。この際、"Image scale"は自動的に最適化されますので、変更の必要はありません。
+- **'PCD threshold'** [0-Inf (default: 200)] ($pix$)  
+規格化に使用する外接円直径を指定できます。外接円の直径は、200pix以上が推奨値になります。
+
+以下は、'trace_precision', 'corner_sensitivity', 'circle_precision'をそれぞれ変化させたときに得られる結果の一例です。計算結果の傾向は、解像度や構造の複雑さによって変化します。
 
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/6f678d63-717f-4b4e-979b-9ef5b780fac0 width="800" >  
 
-The variation in the α values and its results of edge tracing. α = 0.3: underfitted. α = 0.06: well fitted. α = 0.01: overfitted. Reducing the value of α allows for a more accurate reproduction of the contour. However, overly precise contours can also reflect particle textures, which adversely affects the fitting of small circles. It is important to select an appropriate parameter that reflects the particle shapes at the desired scale.
+'trace_precision（α）'を変化させたときのスムージング結果の違い。α = 0.3: か α = 0.06: well fitted. α = 0.01: overfitted. αの値は、スムージングに使用するwindowの幅(%)を意味しており、粒子の輪郭のスムージングに影響を与えます。値が減ると、スムージングがより局所的に行われるため、より細かな構造を再現する一方で、ノイズやテクスチャーなどの影響を受けやすくなります。最適なα値を指定することが重要です。
 
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/12fffbb8-d364-4ff7-90c2-c0c445b28554 width="800" >  
 
-Corner sensitivity and its results of detecting small circles. Reducing the value of Corner sensitivity allows for the detection of corners with lower curvature. It is necessary to choose the optimal value of corner sensitivity according to the scale you want to observe.
+'corner_sensitivity'を変化させたときの小円の生成率の違い。この値はコーナー検出における矢高の閾値で、これを小さくすると、より小さなコーナーまで検出するようになります。定義上、小さな小円が生成されるほと、円磨度は小さくなるため、適切な値を探索する必要があります。
 
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/d3814754-1747-4870-a14e-a0a1b57b3a59 width="800" >  
 
-Increasing the value of Circle precision allows for more accurate drawing of small circles on contours. However, overly precise fitting of circles often leads to underestimation in detecting optimal small circles. On the other hand, too small a value of Circle precision leads to inaccurate fitting of small circles. It is important to choose an appropriate value for Circle precision.
-
+'circle_precision'を変化させたときの小円のフィット状態。この値は、輪郭のコーナーに接する小円の決定精度を表す値です。小さい値にすると、よりラフなフィッティングを行うため、小円と輪郭がずれるようになります。基本的には高い方が望ましいですが、高い値を指定しすぎると、柔軟性がなくなり、小円を決定することができず、結果として、少ない小円から円磨度を計算することとなり、その精度が下がります。適切な値を選択することが重要です。
 
 #### 5.1.5. show the calculation results
 The calculated results are stored in "rprops" property but no direct access is required to view and export the results. To get the general results, please use "makeResultImage", "makeResultTable"  and "makeSummaryImage" methods. 
