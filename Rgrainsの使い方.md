@@ -51,29 +51,29 @@ Rgrains calculates "Roundness" using the modified [program](https://jp.mathworks
    
 ---
 ## 3. 動作確認環境
-### 3.1. CUIバージョン（クラス） および GUIバージョン (matlab app)
+### 3.1. CUI版（クラス） および GUI版 (matlab app)
 - Matlab > 9.13 
 - Image processing toolbox > 11.6
 - Curve Fitting Toolbox > 3.8
 - ~~Statistics and Machine Learning Toolbox > 12.4~~　（v5.0.3から不要になりました）
 - ~~computer vision toolbox > 10.3~~　（v5.0.3から不要になりました）
 
-### 3.2. GUIバージョン (windows exe版) 
+### 3.2. GUI版 (windows exe版) 
 - Windows 10, 11 (Intel)
 - Matlab Runtime (Matlab Runtimeは無料で利用可能です。Rgrainsにはオンラインインストーラーがついています。)
 
 ---
 ## 4. インストール
 Rgrainsには3つのバージョンが存在します。それぞれのインストール方法は以下の通りです。
-### 4.1. CUIバージョン(Matlab code)
+### 4.1. CUI版(Matlab code)
 1. レポジトリのファイルをすべてダウンロードします。
 2. 解凍後、Matlabでディレクトリ全体を「パスに追加」します。
 
-### 4.2. GUIバージョン (matlab app版)
+### 4.2. GUI版 (matlab app版)
 1. Rgrainsのホームの右側にある「releases」から「Rgrains_vx.x.x_for_matlab.zip」をダウンロードします。
 2. Matlabを起動し、アプリタブの「アプリのインストール」からダウンロードしたファイルを選択します。
 
-### 4.3. GUIバージョン (windows exe版)
+### 4.3. GUI版 (windows exe版)
 1. Rgrainsのホームの右側にある「releases」から「Rgrains_vx.x.x_for_windows.zip」をダウンロードします。
 2. 解凍後、Rgrains_vx.x.x_for_windows.exeを実行し、ウィザードに従ってインストールします。
 
@@ -341,25 +341,25 @@ Rgrainsでは、粒子の解析を二値化した画像で行います。粒子�
 - *'Image scale'* [0-Inf (default: 340)] ($pix/cm$)  
 Rgrainsは、直径や面積などの解析結果をSI unitで返します。そのため、使用する写真の1 cmが何pixであるかを正確に指定する必要があります。物差しを撮影し、Photoshopで計測するなどして、スケールを入力してください。
 - *'Settings > Binarisation > Upconvert'* ["true", "false" (default: "false")] (heavy option) 
-画像はピクセルで構成されており、解像度が十分でない場合、ジャギーの影響が出やすくなります。このオプションでは画像を内挿し2倍に拡大して処理を行うことで、影響の低減を狙います。この処理は必ずしも必要なものではありません。また、このオプションを使用する場合、"Image scale"は内部で自動的に調整されるため、変更する必要はありません。画像の拡大方法については "[imresize](https://jp.mathworks.com/help/matlab/ref/imresize.html)" をご確認ください。
+画像はピクセルで構成されており、解像度が十分でない場合、ジャギーの影響が出やすくなります。このオプションでは画像を内挿し2倍に拡大して処理を行うことで、影響の低減を狙います。処理が非常に重くなりますので、適宜ご利用ください。また、このオプションを使用する場合、"Image scale"は内部で自動的に調整されるため、変更する必要はありません。画像の拡大方法については "[imresize](https://jp.mathworks.com/help/matlab/ref/imresize.html)" をご確認ください。
 - *'Settings > Binarisation > ignore particles on borders'* ["true", "false" (default: "true")]  
 画像の端にかかって全体を撮影できていない粒子を無視するかを指定します。粒子の全体を撮影できていない場合、正確な解析ができないため、基本的にはこのオプションあh"true"がお勧めです。
 
 #### 5.2.3. 円磨度の計算
-
-Roundness is calculated from the binarised image. Press the Analysis button to start calculate roundness and other parameters. See Methods of measuremnt and calculation for calculation detail methods and reference. Particularly,trace_precision, corner_sensitivity and circle_precisio are critical parameters for culculating roundness of the paticles. Therefore, these parameters must be carefully determined using support tools ([RoundnessForAi](https://github.com/keitaroyamada/RoundnessForAI)). 
+二値化した画像から、円磨度や長径などの計算を行います。 **[Analysis]**ボタンをクリックすることで実行されます。 計算方法の詳細については、「測定及び計算方法」の項目をご確認ください。円磨度の解析には、"trace_precision", "corner_sensitivity", "circle_precision"が精度に最も大きく影響します。そのため、これらのパラメータは慎重に決定する必要があります。Adobe Illustrator上で動作するサポートツールも用意しておりますので、ご活用ください([RoundnessForAi](https://github.com/keitaroyamada/RoundnessForAI))。
 
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/bb4eea74-d786-4555-92cf-cae5abe05e92 width="500" >
 
-The supported options are as follows.
+円磨度の計算オプション以下の通りです。
 - *'Trace precision'* [0-1 (default: 0.0600)]  
-Parameters required to make a discrete edge composed of pixels a smooth function. See link for more information.
-[smooth](https://jp.mathworks.com/help/curvefit/smooth.html#mw_7695cbca-640d-4029-a239-81c9dd8192d0)
+ピクセルで構成された離散的な粒子の輪郭をLoess法でスムージングする際のパラメータです。例えば、0.06は全体の6%windowでスムーズ処理を行うことを意味しています。詳細については、[smooth](https://jp.mathworks.com/help/curvefit/smooth.html#mw_7695cbca-640d-4029-a239-81c9dd8192d0) をご確認ください。
 - *'Corner sensitivity'* [0-1 (default: 0.0170)]  
-Sensitivity to detect convex corners from smooth contours.
+スムージングされた輪郭から角となる凸部を検出する際の感度です。
 - *'Circle precision'* [0-1 (default: 0.9960)]  
-Fitting accuracy of the small circle that fits the detected convex corner.
+検出した凸部にフィットする小円を決定する際に使用する精度です。
 - *'Settings > Analysis > Apply PCD normarisation'* ["true", "false" (default: "true")]  
+処理する粒子のサイズが極端に違うと、結果や計算速度に影響が出ます。この影響を避けるため、各粒子の外接円の大きさに基づいで画像のリサイズを行い、円磨度を計算します。
+
 Too large a difference in particle size can affect calculation performance and results. To avoid this effect, normalise the particle image size using the particle's circumscribed circle diameter. This can be expected to improve fitting of small particles and speed up the process for large particles.
 - *'PCD threshold'* [0-Inf (default: 200)] ($pix$)  
 The circumscribed circle diameter to be normalised. It is recommended to use a value of at least 200pix for the diameter of the circumscribed circle.
