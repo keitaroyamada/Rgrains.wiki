@@ -43,11 +43,20 @@ where $R_{max}$ is the radious of maximum inscribed circle, $n$ is number of cor
 #### 2.2.2. Calculation
 Rgrains calculates "Roundness" using the modified [program](https://jp.mathworks.com/matlabcentral/fileexchange/60651-particle-roundness-and-sphericity-computation) of [Zheng & Hryciw (2015)](https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192). See link for details. Briefly, the critical process is divided into three parts:  
 1. detecting counters  
-   The program uses the particle's centre of gravity to convert the contour to polar coordinates. Coordinate-transformed contours are discrete because they are based on pixels of the image. Thus, the program uses matlab's built-in function of "[smooth](https://jp.mathworks.com/help/curvefit/smooth.html)" with lowess method to smooth discrete contours. In this process, the program uses a parameter called *"trace_precision"* in Rgrains to adjust the fitting.
+   The program uses the particle's centre of gravity to convert the contour to polar coordinates. Coordinate-transformed contours are discrete because they are based on pixels of the image. Thus, the program uses matlab's built-in function of "[smooth](https://jp.mathworks.com/help/curvefit/smooth.html)" with lowess method to smooth discrete contours. In this process, the program uses a parameter called *"trace_precision(α)"* in Rgrains to adjust the fitting. The below figure shows the variation in the α values and its results of edge tracing (α = 0.3: underfitted. α = 0.06: well fitted. α = 0.01: overfitted). Reducing the value of α allows for a more accurate reproduction of the contour. However, overly precise contours can also reflect particle textures, which adversely affects the fitting of small circles. It is important to select an appropriate parameter that reflects the particle shapes at the desired scale.
+
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/6f678d63-717f-4b4e-979b-9ef5b780fac0 width="800" >  
+
+
 2. detecting convex curve  
-   The program extracts only convex curves from smooth contours using a parameter called *"corner_sensitivity"* in Rgrains. This parameter represents the maximum allowable distance between the arc of the curve and its corresponding chord. It determines the number of straight-line segments required to approximate the curve with sufficient accuracy.
-4. fitting small circles  
-   The best-fit circle for particle corners is determined by minimising the sum of squares of distances from the points to the circle. The circle's suitability is then assessed by comparing its radius with the minimum distance from the circle's centre to the particle boundary, using a threshold value called *"circle_precision"* in Rgrains to ensure accuracy.
+   The program extracts only convex curves from smooth contours using a parameter called *"corner_sensitivity"* in Rgrains. This parameter represents the maximum allowable distance between the arc of the curve and its corresponding chord. It determines the number of straight-line segments required to approximate the curve with sufficient accuracy. The below figure shows relationship between corner sensitivity and its results of detecting small circles. Reducing the value of Corner sensitivity allows for the detection of corners with lower curvature. It is necessary to choose the optimal value of corner sensitivity according to the scale you want to observe.
+
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/12fffbb8-d364-4ff7-90c2-c0c445b28554 width="800" >  
+
+3. fitting small circles  
+   The best-fit circle for particle corners is determined by minimising the sum of squares of distances from the points to the circle. The circle's suitability is then assessed by comparing its radius with the minimum distance from the circle's centre to the particle boundary, using a threshold value called *"circle_precision"* in Rgrains to ensure accuracy. The figure shows relationship between circle precision and small circle fitting. Increasing the value of Circle precision allows for more accurate drawing of small circles on contours. However, overly precise fitting of circles often leads to underestimation in detecting optimal small circles. On the other hand, too small a value of Circle precision leads to inaccurate fitting of small circles. It is important to choose an appropriate value for Circle precision.
+
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/d3814754-1747-4870-a14e-a0a1b57b3a59 width="800" >  
    
 ---
 ## 3. Requirements (test emvironments)
@@ -188,19 +197,6 @@ Too large a difference in particle size can affect calculation performance and r
 - *'PCD_size'* [0-Inf (default: 200)] ($pix$)  
 The circumscribed circle diameter to be normalised. It is recommended to use a value of at least 200pix for the diameter of the circumscribed circle.
 
-<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/6f678d63-717f-4b4e-979b-9ef5b780fac0 width="800" >  
-
-The variation in the α values and its results of edge tracing. α = 0.3: underfitted. α = 0.06: well fitted. α = 0.01: overfitted. Reducing the value of α allows for a more accurate reproduction of the contour. However, overly precise contours can also reflect particle textures, which adversely affects the fitting of small circles. It is important to select an appropriate parameter that reflects the particle shapes at the desired scale.
-
-<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/12fffbb8-d364-4ff7-90c2-c0c445b28554 width="800" >  
-
-Corner sensitivity and its results of detecting small circles. Reducing the value of Corner sensitivity allows for the detection of corners with lower curvature. It is necessary to choose the optimal value of corner sensitivity according to the scale you want to observe.
-
-<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/d3814754-1747-4870-a14e-a0a1b57b3a59 width="800" >  
-
-Increasing the value of Circle precision allows for more accurate drawing of small circles on contours. However, overly precise fitting of circles often leads to underestimation in detecting optimal small circles. On the other hand, too small a value of Circle precision leads to inaccurate fitting of small circles. It is important to choose an appropriate value for Circle precision.
-
-
 #### 5.1.5. show the calculation results
 The calculated results are stored in "rprops" property but no direct access is required to view and export the results. To get the general results, please use "makeResultImage", "makeResultTable"  and "makeSummaryImage" methods. 
 
@@ -284,7 +280,7 @@ Save fitted image with particle number in jpeg.
 - *'save_fitted_image_with_Roundness'* ["true", "false", (default: "true")]  
 Save fitted image with roundness value in jpeg.
 - *'save_fitted_image_vector'* ["true", "false", (default: "true")]  
-Save fitted image in editable format of svg.
+Save fitted image in editable format of eps.
 - *'save_summary_image'* ["true", "false", (default: "true")]  
 Save statistical summary image in png.
 - *'save_csv'* ["true", "false", (default: "true")]  
