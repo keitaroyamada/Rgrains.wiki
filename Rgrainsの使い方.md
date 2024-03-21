@@ -358,67 +358,67 @@ Rgrainsは、直径や面積などの解析結果をSI unitで返します。そ
 - *'Circle precision'* [0-1 (default: 0.9960)]  
 検出した凸部にフィットする小円を決定する際に使用する精度です。
 - *'Settings > Analysis > Apply PCD normarisation'* ["true", "false" (default: "true")]  
-処理する粒子のサイズが極端に違うと、結果や計算速度に影響が出ます。この影響を避けるため、各粒子の外接円の大きさに基づいで画像のリサイズを行い、円磨度を計算します。
-
-Too large a difference in particle size can affect calculation performance and results. To avoid this effect, normalise the particle image size using the particle's circumscribed circle diameter. This can be expected to improve fitting of small particles and speed up the process for large particles.
+処理する粒子のサイズが極端に違うと、結果や計算速度に影響が出ます。この影響を避けるため、各粒子の外接円の大きさに基づいで画像のリサイズして規格化し、その後円磨度を計算します。この処理により、小さな粒子のフィッティングの向上と、大きな粒子の計算速度の向上が見込めます。この際、"Image scale"は自動的に最適化されますので、変更の必要はありません。
 - *'PCD threshold'* [0-Inf (default: 200)] ($pix$)  
-The circumscribed circle diameter to be normalised. It is recommended to use a value of at least 200pix for the diameter of the circumscribed circle.
+規格化に使用する外接円直径を指定できます。外接円の直径は、200pix以上が推奨値になります。
 
-#### 5.2.4. Plot results
-Plot options such as line colours are in 'Settings > Plot'. By pressing the Replot button, you can replot the resulting figure according to your settings.
+#### 5.2.4. 結果の描画
+Rgrainsは円磨度の計算後、自動的に結果を右のスクリーンに描画します。線の色などは、 **[Settings > Plot]** から変更が可能です。また、[Replot]ボタンを押すことで、設定を反映して、再仰臥を行うことができます。
 
-The supported options are as follows:
+オプションは以下の通りです。
 - *'Settings > Plot > Base image'* ["original", "bw" (default: "original")]  
-The results are plotted on this base image, where bw refers to the binarised image. 
+描画の土台となる画像を指定できます。元の画像を使う場合は'original'、二値化した画像を使用する場合は'bw'を指定してください。
 - *'Settings > Plot > Particle boundaries colour'* [(default: "magenta")]  
-Plotted line colour of particle boundaries.
+スムージング下粒子の輪郭の色を指定できます。
 - *'Settings > Plot > Maximum inscribed circle colour'* [(default: "red")]  
-Plotted line colour of maximum inscribed circle.
+最大内接円の色を指定できます。
 - *'Settings > Plot > Corner small circles colour'* [(default: "cyan")]  
-Plotted line colour of corner small circles.
+コーナーにフィットする小円の色を指定できます。
 - *'Settings > Plot > Text colour'* [(default: "yellow")]  
-Plotted text colour.
-- *'Settings > Plot > Plot font'* [(default: "Arial")]  
-This option specifies the font for plotted text, with available options depending on the user's system.
+円磨度やNoなどの文字の色を指定できます。
+- *'Settings > Plot > Plot font'* [(default: "Arial")] 
+円磨度やNoなどの文字のフォントを指定できます。使えるフォントは使用するPC環境によって異なります。 
 
-#### 5.2.5. Export results
-To writes the calculation results as files, please press the "Export" button. 
+#### 5.2.5. 結果のエクスポート
+**[Export]** ボタンを押すことで、結果をエクスポートできます。エクスポートするデータの種類は **[Settings > Export]**  から指定が可能です。
 
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/1b86cd8b-ebb0-4097-a318-6111d179a578 width="500" >
 
-The supported options are as follows.
+エクスポートのオプションは以下の通りです。
 - *'Settings > Export > Save BW image'* ["true", "false", (default: "true")]  
-Save binarised image in jpeg.
+二値化した画像(jpeg)を出力します。
 - :'Settings > Export > Save fitted image with Number'* ["true", "false", (default: "true")]  
-Save fitted image with particle number in jpeg.
+粒子番号を付与した画像を出力します。
 - *'Settings > Export > Save fitted image with Roundness'* ["true", "false", (default: "true")]  
-Save fitted image with roundness value in jpeg.
+円磨度を付与した画像を出力します。
 - *'Settings > Export > Save fitted image as vector'* ["true", "false", (default: "false")]  
-Save fitted image in editable format of eps.
+円磨度の計算に使用した輪郭や最大内接円、小円などを描画した画像をAdobeIllustratorなどで編集可能なEPS形式で出力します。
 - *'Settings > Export > Save summary image'* ["true", "false", (default: "true")]  
-Save statistical summary image in png.
+計測・計算結果をヒストグラムとして出力します。
 - *'Settings > Export > Save csv'* ["true", "false", (default: "true")]  
-Save results table in csv.
+計測・計算結果をテーブルデータとして出力します。
 - *'Settings > Export > Save settings'* ["true", "false", (default: "false")]  
-Save calculation settings in csv.
+Rgrainsで計測・計算に使用したすべてのパラメータ設定を画像ごとに出力します。バッチ処理の時、バッチごとにのみ設定ファイルを出力したいときは"false"のままで構いません。
+- *'Settings > Export > Save annotation[___]'* ["Roundness", "Circularity", "Major axis", "Minor axis" (default: "Roundness")]  
+計測・計算結果を深層学習で利用可能なVOC形式(*.xml)で出力します。
 
-#### 5.2.6. Batch process
-Click the '[Batch > Run from folder]' button to initiate the batch process. During this process, you need to specify the 'Source Folder' that contains the images and the 'Save Folder' for saving the results. The Rgrains software will then process all images with a specified extension in the source folder, following the predefined settings.
+#### 5.2.6. バッチ処理
+フォルダに入ったすべての画像ファイルの分析を行いたいときは、バッチ処理を行います。 **[Batch > Run from folder]** をクリックすると実行し、画像フォルダ、保存フォルダを指定します。指定後は、すでに指定されたパラメータに基づいて画像の抽出、二値化、円磨度の計算、エクスポートが行われます。
 
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/578d2860-bc88-4f39-96aa-e22c81a2e52c width="500" >
 
 ---
-## 6. Citation 
-An example of how to cite is shown below.
-- Rgrains (total method from original image)
+## 6. 引用
+引用例を以下に示します。
+- 二値化やエクスポートを含む一連の処理など
   - Yamada, K. (2023). Rgrains[Computer software]. https://github.com/keitaroyamada/Rgrains.
   - We used the Rgrains (Version 5.0.0) to calculate the roundness.
 
-- Roundness calculation method from binarised images
+- 二値化後の画像から円磨度を計算する方法
   - Zheng, J., & Hryciw, R. D. (2015). Traditional soil particle sphericity, roundness and surface roughness by computational geometry. Géotechnique, 65(6), 494-506. (https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192).
 
 ---
-## 7. References
+## 7. 参考文献
 - [Wadell (1932) Volume, Shape, and Roundness of Rock Particles](https://www.journals.uchicago.edu/doi/10.1086/623964)
 - [Krumbein (1941) Measurement and geological significance of shape and roundness of sedimentary particles](https://pubs.geoscienceworld.org/sepm/jsedres/article-abstract/11/2/64/94958/Measurement-and-geological-significance-of-shape)
 - [Zheng & Hryciw (2015) Traditional soil particle sphericity, roundness and surface roughness by computational geometry](https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192)
