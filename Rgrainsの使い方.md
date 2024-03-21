@@ -79,82 +79,80 @@ Rgrainsには3つのバージョンが存在します。それぞれのインス
 
 ---
 ## 5. 使い方
-RgrainsにはCUI版とGUI版があります。以下、それぞれの使い方について概説します。
+RgrainsにはCUI版とGUI版があります。以下、それぞれの使い方について概説します。それぞれのインストール方法については、インストールの項目をご確認ください。
 
-Rgains is encapsulated by object-oriented. Both versions depend on this encapsulated core process of "rcalculator". The usage of each version is as follows.
-### 5.1. CUI version
-Rgains is encapsulated by object-oriented. The simple usage is shown in the example code in the link below. Below is an explanation of this example.
+### 5.1. CUI版(Matlab code)
+Rgrainsはカプセル化されたクラスとして提供されます。簡単な使い方の例は、 **Simple_example.m** にあります。以下、この'Simple_example.m'を例に説明します。
 
-
-#### 5.1.1. make Rgrains instance
-First, it must be create Rgrains instance, because Rgrains is encapsulated. Creating an instance of MATLAB is simple as follows
+#### 5.1.1. インスタンスの作成
+まず初めに、Rgrainsはカプセル化されたクラスとして提供されるため、Rgrainsのインスタンスを作成します。作成方法は以下の通りです。Rgrainsの機能は'rcalculator'に内包されます。
 
 ```
-%make instance
+%インスタンスの作成
 rgrains = rcalculator();
 ```
 
-#### 5.1.2. load target image
-Next, load the target image to be analysed. Loading images into Rgrains is simple, just use "loadImage" method to specify the path to the image. The supported image formats are not restricted by Rgrains itself, but depend on MATLAB function of "[imread](https://jp.mathworks.com/help/matlab/ref/imread.html)". See the link for supported formats.　If necessary, use "uigetfile" to obtain the image path. The loaded image is stored in "im_in" property.
+#### 5.1.2. 画像の読み込み
+次に、インスタンスに解析する画像を読み込みます。画像の読み込みには **'loadImage()'** メソッドを使用します。読み込み可能な画像の形式は[imread](https://jp.mathworks.com/help/matlab/ref/imread.html)を参照して下さい。必要であれば、 **'uigetfile()'** 関数を使用することで、GUIで画像のパスを取得することができます。読み込んだ画像は、 **'im_in'** プロパティに保持されます。
 
 ```
-% get image path
+% 画像のパスを取得
 [im_name, im_dir] = uigetfile();
 
-%load image
+% パスに基づき画像を読み込み
 rgrains.loadImage(fullfile(im_dir, im_name));
 
-%show loaded image
+% 読み込んだ画像を表示
 figure
 imshow(rgrains.im_in)
 title('Input image')
 ```
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/80caef1e-301e-48b6-88e6-65e92a8c2347 width="500" >
 
-#### 5.1.3. binarise
-Rgains requires binarisation to measure particle shape. Binarisation depends on "[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)". Binarisation is performed adaptively by imbinarize by default settings, but depending on the contrast of the image, it may not reproduce the particle edges. You should always check the binarised image for the best settings for each image. Binarisation is able to be controlled using "opts_binarise". The binarised image is stored in "im_bw" property.
+#### 5.1.3. 画像の二値化
+Rgrainsでは、画像中の粒子を解析するために二値化画像を使用します。二値化方法の詳細は、[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。二値化方法はデフォルトでは、 **'adaptive'** に設定されていますが、画像や被写体によっては、粒子の輪郭を正確に再現できない可能性があります。そのため、二値化した画像をチェックし、最適な設定をそれぞれの画像の撮影環境ごとに模索する必要があります。二値化の設定は、 **'opts_binarise'** プロパティから変更可能です。 **'binariseImage()'** メソッドは、 **'opts_binarise'** プロパティに基づいて二値化を実行します。二値化された画像は、 **'im_bw'** プロパティに保持されます。
 
 ```
-% set binarisation options
-rgrains.opts_binarise = struct('upconvert', true,...
-                               'particle_color', 'Dark',...
-                               'method', 'Otsu',...%['Adaptive', 'Otsu']
-                               'adaptive_sensitivity', 0.35,...
-                               'noise_thresholds', [490 Inf],...
-                               'ignore_particles_on_borders', true);
+% 二値化方法を設定
+rgrains.opts_binarise = struct(...
+                               'upconvert', true,...
+                          'particle_color', 'Dark',...
+                                  'method', 'Otsu',...%['Adaptive', 'Otsu']
+                    'adaptive_sensitivity', 0.35,...
+                        'noise_thresholds', [490 Inf],...
+             'ignore_particles_on_borders', true);
 
-% apply binarisation
+% 二値化を実行
 rgrains.binariseImage();
 
-% shwo binarise results
+% 二値化した画像を表示
 figure
 subplot(1,2,1)
     imshow(rgrains.im_in)
-    title('Input image')
+    title('入力画像')
 subplot(1,2,2)
     imshow(rgrains.im_bw)
-    title('Binarised image')
+    title('二値化画像')
 ```
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/a384c96c-6686-41e0-b894-1d6ad4490133 width="500" >
 
-The supported options are as follows.
+二値化のオプションは以下の通りです。
 - *'upconvert'* ["true", "false" (default: "true")] (heavy option)  
-To reduce the effects of image jaggies, Rgrains stretch(x2) and interpolate the image by using "[imresize](https://jp.mathworks.com/help/matlab/ref/imresize.html)" This process is not always necessary.
+画像のジャギーの影響を低減するため、画像を内挿し、二倍に拡大後、処理を行います。画像の拡大・内挿方法については、[imresize](https://jp.mathworks.com/help/matlab/ref/imresize.html)を参照してください。
 - *'particle_color'* ["Dark", "Bright" (default: "Dark")]  
-Specifies the relative brightness of particles in the image to distinguish between background and particles.
+画像中の粒子の背景に対する相対的な明るさを指定します。例えば、背景が白、粒子が黒の場合、'Dark'をしています。
 - *'method'* ['Adaptive', 'Otsu' (default: "Adaptive")]  
-Specifies the binarisation method. See link for more information.
-[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)
+二値化方法を指定します。二値化方法の詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。
 - *'adaptive_sensitivity'*, [0-1 (default: 0.35)]  
-Specifies the binarisation threshold. See link for more information.
-[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)
+二値化に使用する閾値を指定できます。二値化の方法が'adaptive'の場合は感度、'otsu'の場合は閾値として指定できます。詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。
 - *'noise_thresholds'*[0-Inf (default: [490 Inf])] ($pix^2$)  
-Specify the size of particles to be detected by using lower and upper area($pix^2$) limits.
+粒子として検出する大きさの下限と上限を指定します。例えば、490-Infと指定した場合、 $490 pix^2$ 以下の粒子は無視されます。
 - *'ignore_particles_on_borders'* ["true", "false" (default: "true")]  
-Specifies whether to exclude particles that are located at the boundaries of the image from which the overall shape cannot be extracted.
+画像の縁辺部に係った粒子を無視するかを指定できます。画像の縁辺部に係った粒子は全体を撮影できていないために、正確な形状を測定することができません。基本的には'true'でよいかと思います。
 
-#### 5.1.4. calculate roundness and other properties
-Roundness is calculated from the binarised image. See Methods of measuremnt and calculation for calculation detail methods and reference. Particularly,trace_precision, corner_sensitivity and circle_precisio are critical parameters for culculating roundness of the paticles. Therefore, these parameters must be carefully determined using support tools ([RoundnessForAi](https://github.com/keitaroyamada/RoundnessForAI)). 
+#### 5.1.4. 円磨度の計算
+円磨度やそのほかのパラメータは二値化された画像から計算されます。計測方法や計算方法の詳細については、手法の項目やや参考文献をご確認ください。円磨度の計算において、
+'trace_precision', 'corner_sensitivity', 'circle_precisio'はとくに重要なパラメータで、計算結果に大きな影響を与えます。したがって、これらのパラメータは慎重に決める必要があります。Adobe Illustorator用のサポートツールも用意していますので、ご活用ください[RoundnessForAi](https://github.com/keitaroyamada/RoundnessForAI)。 
 
 ```
 %calculate roundness 
