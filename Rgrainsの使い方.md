@@ -199,73 +199,73 @@ close(f)
 
 'circle_precision'を変化させたときの小円のフィット状態。この値は、輪郭のコーナーに接する小円の決定精度を表す値です。小さい値にすると、よりラフなフィッティングを行うため、小円と輪郭がずれるようになります。基本的には高い方が望ましいですが、高い値を指定しすぎると、柔軟性がなくなり、小円を決定することができず、結果として、少ない小円から円磨度を計算することとなり、その精度が下がります。適切な値を選択することが重要です。
 
-#### 5.1.5. show the calculation results
-The calculated results are stored in "rprops" property but no direct access is required to view and export the results. To get the general results, please use "makeResultImage", "makeResultTable"  and "makeSummaryImage" methods. 
+#### 5.1.5. 結果の表示
+粒子の計測・計算された結果は、 **'rprops'** プロパティに保存されます。直接アクセスすることもできますが、 **'makeResultImage()'** メソッド、 **'makeResultTable()'** メソッド、 **'makeSummaryImage()'** メソッドを使うことを推奨します。それぞれのメソッドの使い方は次の通りです。
 
-__*"makeResultImage"*__
-Draws an extracted edges or fitted circle on the image.
+__**'makeResultImage()'**__  
+抽出した輪郭、最大内接円、小円などをベースイメージの上に重ね書きします。
 
 ```
-%show results
-rgrains.opts_plot = struct('base_image','original',... %['original', 'bw']
-                           'colour_smoothed_particle_boundaries','magenta',...
-                           'thickness_smoothed_particle_boundaries',1.5,...
-                           'colour_max_inscribed_circle','red',...
-                           'thickness_max_inscribed_circle',1.5,...
-                           'colour_corner_circles','cyan',...
-                           'thickness_corner_circles',0.5,...
-                           'colour_info_text','yellow',...
-                           'font_size_info_text',15,...
-                           'font','Arial',...
-                           'plot_info','Particlenumber');
+%結果の表示
+rgrains.opts_plot = struct(...
+                              'base_image', 'original',... 
+     'colour_smoothed_particle_boundaries', 'magenta',...
+  'thickness_smoothed_particle_boundaries', 1.5,...
+             'colour_max_inscribed_circle', 'red',...
+          'thickness_max_inscribed_circle', 1.5,...
+                   'colour_corner_circles', 'cyan',...
+                'thickness_corner_circles', 0.5,...
+                        'colour_info_text', 'yellow',...
+                     'font_size_info_text', 15,...
+                                    'font', 'Arial',...
+                               'plot_info', 'Particlenumber');
+
 
 figure
 rgrains.makeResultImage(gca);
 ```
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/27a5e40b-d28c-4e17-9588-8d8fd3384a9e width="500" >
 
-The supported options are as follows.
-- *'base_image'* ["original", "bw", (default: "original")]  
-Base image to be drawn.
-- *'colour_smoothed_particle_boundaries'* [(default: 'magenta')]  
-Colour of smoothed particle boundaries. The supported options are as follows.
-[plot_colours](https://jp.mathworks.com/help/matlab/creating_plots/specify-plot-colors.html)
-- *'thickness_smoothed_particle_boundaries'* [(default: 1.5)]
-Line thickness of particle boundaries.
-- *'colour_max_inscribed_circle'* [(default: 'red')]  
-Colour of the maximum inscribed circle.
-- *'thickness_max_inscribed_circle'* [(default: 1.5)]
-Line thickness of maximum inscribed circle.
-- *'colour_corner_circles'* [(default: 'cyan')]  
-Colour of corner small circles.
-- *'thickness_corner_circles'* [(default: 0.5)]
-Line thickness of corner circles.
-- *'plot_info'* ['Particlenumber', 'Roundness' (default: 'Particlenumber')]  
-Information to be drawn on the image.
-- *'colour_info_text'* [(default: 'yellow')]  
-Colour of information text.
-- *'font'* [(default: 'Arial')]
-Font of information text. The supported options depend on the user system. You can check the options as follows.
-[Fonts](https://jp.mathworks.com/help/matlab/ref/listfonts.html)
-- *'font_size_info_text'* [(default: 15)]
-Font size of information text.
-
+オプションは以下の通りです。
+- **'base_image'** ["original", "bw", (default: "original")]  
+ベースとなる画像を指定できます。デフォルト値は'original'で入力画像を使用します。'bw'にすると、二値化した画像を使用します。
+- **'colour_smoothed_particle_boundaries'** [(default: 'magenta')]  
+スムージングした粒子の輪郭線の色を指定できます。色のオプションは[plot_colours](https://jp.mathworks.com/help/matlab/creating_plots/specify-plot-colors.html)を参照してください。
+- **'thickness_smoothed_particle_boundaries'** [(default: 1.5)]
+スムージングした粒子の輪郭線の幅を指定できます。
+- **'colour_max_inscribed_circle'** [(default: 'red')]  
+最大内接円の線の色を指定できます。色のオプションは[plot_colours](https://jp.mathworks.com/help/matlab/creating_plots/specify-plot-colors.html)を参照してください。
+- **'thickness_max_inscribed_circle'** [(default: 1.5)]
+最大内接円の線の幅を指定できます。
+- **'colour_corner_circles'** [(default: 'cyan')]  
+小円の線の色を指定できます。色のオプションは[plot_colours](https://jp.mathworks.com/help/matlab/creating_plots/specify-plot-colors.html)を参照してください。
+- **'thickness_corner_circles'** [(default: 0.5)]
+小円の線の幅を指定できます。
+- **'plot_info'** ['Particlenumber', 'Roundness' (default: 'Particlenumber')]  
+図に描画する情報を指定できます。粒子番号や円磨度など、rpropsに格納されている指標であれば描画することができます。
+- **'colour_info_text'** [(default: 'yellow')]  
+描画する文字の色を市でいすることができます。
+- **'font'** [(default: 'Arial')]
+描画する文字のフォントを指定することができます。使用可能なフォントは、使用環境に依存します。
+- *'font_size_info_text'** [(default: 15)]
+描画する文字のサイズを指定できます。
   
 
-__*"makeResultTable"*__  
-Make table of results.
+__**"makeResultTable"**__  
+結果をまとめ、テーブルデータを作成します。
 
 ```
-%make results table
+%テー物の作成
 results_table = rgrains.makeResultTable();
 ```
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/e984a8e0-7d27-4ad6-90fb-c2ed7b4099b7 width="500" >  
 
 
 __*"makeSummaryImage"*__  
-Draws an statistics information of results, such as histograms.
+結果を取りまとめ、統計情報などをヒストグラムとともに表示します。
+
 ```
-%make summary
+%まとめの作成
 SS = get(0, 'ScreenSize');
 
 figure('visible','on','Position',[SS(1) SS(2) SS(3) SS(4)]);
@@ -273,34 +273,35 @@ rgrains.makeSummaryImage(gca)
 ```
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/73af26d3-eb1f-4ec8-916c-16c189ccd9ab width="500" >
 
-#### 5.1.6. export the results
-Writes the calculation results as files. The supported options are as follows.
-- *'save_bw_image'* ["true", "false", (default: "true")]  
-Save binarised image in jpeg.
-- 'save_fitted_image_with_No'* ["true", "false", (default: "true")]  
-Save fitted image with particle number in jpeg.
-- *'save_fitted_image_with_Roundness'* ["true", "false", (default: "true")]  
-Save fitted image with roundness value in jpeg.
-- *'save_fitted_image_vector'* ["true", "false", (default: "true")]  
-Save fitted image in editable format of svg.
-- *'save_summary_image'* ["true", "false", (default: "true")]  
-Save statistical summary image in png.
-- *'save_csv'* ["true", "false", (default: "true")]  
-Save results table in csv.
-- *'save_settings'* ["true", "false", (default: "true")]  
-Save calculation settings in csv.
+#### 5.1.6. 結果のエクスポート
+結果をファイルとしてエクスポートします。使用可能なオプションは以下の通りです。
 
+- **'save_bw_image'** ["true", "false", (default: "true")]  
+二値化した画像を保存します。
+- 'save_fitted_image_with_No'** ["true", "false", (default: "true")]  
+粒子番号を付与した画像を保存します。
+- **'save_fitted_image_with_Roundness'** ["true", "false", (default: "true")]  
+円磨度を付与した画像を保存します。
+- **'save_fitted_image_vector'** ["true", "false", (default: "true")]  
+円磨度計算に使用した輪郭、最大内接円、小円、円磨度を付与した画像をAdobe Illustratorなどで編集可能なベクトル形式(*.eps)で保存します。
+- **'save_summary_image'** ["true", "false", (default: "true")]  
+結果の統計情報をまとめた図を保存します。
+- **'save_csv'** ["true", "false", (default: "true")]  
+結果とをcsv形式として保存します。
+- **'save_settings'** ["true", "false", (default: "true")]  
+解析に使用したパラメータをすべて保存します。保存したパラメータは **'loadSettings()'** メソッドを使用することで復元可能です。
 ```
-% set export settings
-rgrains.opts_export = struct('save_bw_image',true,...
-                         'save_fitted_image_with_No',true,...
-                         'save_fitted_image_with_Roundness',true,...
-                         'save_fitted_image_vector',true,...
-                         'save_summary_image',true,...
-                         'save_csv',true,...
-                         'save_settings',true);
+% エクスポート設定
+rgrains.opts_export = struct(...
+                         'save_bw_image', true,...
+             'save_fitted_image_with_No', true,...
+      'save_fitted_image_with_Roundness', true,...
+              'save_fitted_image_vector', true,...
+                    'save_summary_image', true,...
+                              'save_csv', true,...
+                         'save_settings', true);
 
-%export results
+% エクスポートの実行
 [save_dir] =uigetdir();
 rgrains.export(save_dir)
 ```
