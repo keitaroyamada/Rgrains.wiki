@@ -50,16 +50,19 @@ Rgrainsでは、円磨度の計算アルゴリズムは[Zheng & Hryciw (2015)](h
 [Zheng & Hryciw (2015)](https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192)のアルゴリズムでは、まずは初めに粒子の重心を中心に極座標に変換します。変換された輪郭は、ピクセルで構成されていたため、離散的な値を持っています。そのため、アルゴリズムでは、Matlabの組み込み関数[smooth](https://jp.mathworks.com/help/curvefit/smooth.html)を使って、[Loess法](https://jp.mathworks.com/help/curvefit/smoothing-data.html#bq_6ys3-3)でスムージングを行っています。このプロセスで、Rgrainsでは **'trace_precision'** と呼んでいるパラメータを使ってフィッティングを行っています。下の図は、'trace_precision(α)'を変化させたときのスムージング結果の違いを示しています。α = 0.3では不適合、α = 0.06では適合、α = 0.01では過適合していることが見て取れます。このα値は、スムージングに使用するwindowの幅(%)を意味しており、粒子の輪郭のスムージングに影響を与えます。値が減ると、スムージングがより局所的に行われるため、より細かな構造を再現する一方で、ノイズやテクスチャーなどの影響を受けやすくなります。最適なα値を指定することが重要です。
 
 <img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/6f678d63-717f-4b4e-979b-9ef5b780fac0 width="800" >  
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/1263a5f8-6478-40cb-aa8d-1ffd208540bb width="400" >  
 
 2. コーナーとなる凸部の検出  
 次に、このアルゴリズムでは、スムージング下輪郭から凸部のみを抽出します。この時使用されるパラメータをRgrainsでは'corner_sensitivity'と呼んでいます。このパラメータは、輪郭の点を結んだ弧と弦の高さ、すなわち矢高の許容限界値を意味しています。これを小さくすると、より小さなコーナーまで検出するようになります。下図は'corner_sensitivity'を変化させたときの小円の生成率の違いを示しています。定義上、小さな小円が生成されるほど、円磨度は小さくなるため、適切な値を探索する必要があります。
 
-<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/12fffbb8-d364-4ff7-90c2-c0c445b28554 width="800" >
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/12fffbb8-d364-4ff7-90c2-c0c445b28554 width="800" >  
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/3572d3c9-f56c-4a14-a044-0c85e69125f2 width="400" >  
 
 4. 小円のフィッティング
 ベストフィットな小円の算出には、輪郭の点から小円までの距離を最小二乗法で最小化することで得ています。小円の適合度は、Rgrainsで'circle_precision'と呼んでいる閾値を使用して、輪郭から小円の中心までの最小距離と小円の半径を比較して評価しています。下の図は'circle_precision'を変化させたときの小円のフィット状態を示しています。この値は、輪郭のコーナーに接する小円の決定精度を表す値です。小さい値にすると、許容値が大きくなり、よりラフなフィッティングを行うため、小円と輪郭がずれるようになります。基本的には高い方が望ましいですが、高い値を指定しすぎると、柔軟性がなくなり、小円を決定することができず、結果として、少ない小円から円磨度を計算することとなり、その精度が下がります。適切な値を選択することが重要です。
 
-<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/d3814754-1747-4870-a14e-a0a1b57b3a59 width="800" >
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/d3814754-1747-4870-a14e-a0a1b57b3a59 width="800" >  
+<img src=https://github.com/keitaroyamada/Rgrains/assets/146403785/a9969631-78eb-4edc-8171-1fc7d93b9881 width="400" >  
    
 ---
 ## 3. 動作確認環境
