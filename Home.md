@@ -408,8 +408,10 @@ An example of how to cite is shown below.
   - Yamada, K. (2023). Rgrains[Computer software]. https://github.com/keitaroyamada/Rgrains.
   - We used the Rgrains (Version 5.0.0) to calculate the roundness.
 
-- Roundness calculation method from binarised images
+- Roundness calculation core method from binarised images
   - Zheng, J., & Hryciw, R. D. (2015). Traditional soil particle sphericity, roundness and surface roughness by computational geometry. Géotechnique, 65(6), 494-506. (https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192).
+
+Note: Rgrains versions up to v4.11.0 have not been publicly released. v5.0.0 retains the principal algorithms unchanged but organises its dependent toolboxes and licences for release. Additionally, it has been confirmed that v5.0.0 returns the same results as v4.11.0.
 
 ---
 ## 7. References
