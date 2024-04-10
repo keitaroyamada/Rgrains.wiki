@@ -409,11 +409,11 @@ Rgrainsで計測・計算に使用したすべてのパラメータ設定を画�
 ---
 ## 6. 引用
 引用例を以下に示します。
-- 二値化やエクスポートを含む一連の処理など
+- Rgrains自体、あるいは二値化やエクスポートを含む一連の処理など
   - Yamada, K. (2023). Rgrains[Computer software]. https://github.com/keitaroyamada/Rgrains.
   - We used the Rgrains (Version 5.0.0) to calculate the roundness.
 
-- 二値化後の画像から円磨度を計算する方法
+- 二値化後の画像から円磨度を計算する方法、コアプログラム
   - Zheng, J., & Hryciw, R. D. (2015). Traditional soil particle sphericity, roundness and surface roughness by computational geometry. Géotechnique, 65(6), 494-506. (https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192).
 
 ※RgrainsはVer. 4.11.0までは非公開バージョンです。Rgrains(v5.0.0)はRgrains(v4.11.0)のメソッドをカプセル化し、依存ツールボックスやライセンスを整理したもので、主要なアルゴリズムに変更はありません。また、Rgrains(v5.0.0)はRgrains(v4.11.0)と同じ結果が得られることを確認しています。
