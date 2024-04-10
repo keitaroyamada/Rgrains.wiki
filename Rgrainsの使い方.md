@@ -416,6 +416,8 @@ Rgrainsで計測・計算に使用したすべてのパラメータ設定を画�
 - 二値化後の画像から円磨度を計算する方法
   - Zheng, J., & Hryciw, R. D. (2015). Traditional soil particle sphericity, roundness and surface roughness by computational geometry. Géotechnique, 65(6), 494-506. (https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192).
 
+※RgrainsはVer. 4.11.0までは非公開バージョンです。Rgrains(v5.0.0)はRgrains(v4.11.0)のメソッドをカプセル化し、依存ツールボックスやライセンスを整理したもので、主要なアルゴリズムに変更はありません。また、Rgrains(v5.0.0)はRgrains(v4.11.0)と同じ結果が得られることを確認しています。
+
 ---
 ## 7. 参考文献
 - [Wadell (1932) Volume, Shape, and Roundness of Rock Particles](https://www.journals.uchicago.edu/doi/10.1086/623964)
