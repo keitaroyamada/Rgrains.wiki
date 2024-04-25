@@ -22,7 +22,7 @@ Rgrainsは、画像中の粒子の輪郭抽出、形状解析、結果の出力�
 ## 2. 計測および計算方法
 
 ### 2.0. 前処理
-Rgrainsは画像内の粒子の形状を計測・計算することが可能です。この計測には二値化した画像を使用しておりますが、二値化した画像は粒子の輪郭を適切に再現している必要があります。二値化に適した画像の条件は、十分な解像度を持った画像(>300pix/cm)であること、全体の明るさが均質であること、被写界深度が十分高いこと、背景と粒子のコントラストが十分に大きいことが挙げられます。特に、長径は200pix以上であることが望ましいといえます。トレース台のようなバックライトの上に粒子を置いて撮影することで、明るさが均質で、コントラストが高い粒子の画像を得ることができます。最終的な二値化画像が流心の角を十分に表現できていれば、どのような撮影方法でも構いません。Rgrainsでは、入力された画像をMatlabの組み込み関数である[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を用いて二値化します。詳細あhリンク先をご確認ください。
+Rgrainsは画像内の粒子の形状を計測・計算することが可能です。この計測には二値化した画像を使用しておりますが、二値化した画像は粒子の輪郭を適切に再現している必要があります。二値化に適した画像の条件は、十分な解像度を持った画像(>300pix/cm)であること、全体の明るさが均質であること、被写界深度が十分高いこと、背景と粒子のコントラストが十分に大きいことが挙げられます。特に、長径は200pix以上であることが望ましいといえます。トレース台のようなバックライトの上に粒子を置いて撮影することで、明るさが均質で、コントラストが高い粒子の画像を得ることができます。最終的な二値化画像が流心の角を十分に表現できていれば、どのような撮影方法でも構いません。Rgrainsでは、入力された画像をMatlabの組み込み関数である[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を用いて二値化します。詳細はリンク先をご確認ください。
 
 ### 2.1. 面積、長径、短径(中間径)、アスペクト比、円形度
 Rgrainsでは、二値化後に各粒子とその周辺領域を切り出します。この時、'PCD normalisation'オプションが有効になっていると、この画像を外接円が指定した外接円の直径になるように画像をリサイズして正規化します。Rgrainsはこの画像からMatlabの組み込み関数[regionprops](https://jp.mathworks.com/help/images/ref/regionprops.html)を使用して面積、長径、短径(中間径)、アスペクト比、円形度を計算します。
@@ -156,10 +156,15 @@ subplot(1,2,2)
 画像のジャギーの影響を低減するため、画像を内挿し、二倍に拡大後、処理を行います。画像の拡大・内挿方法については、[imresize](https://jp.mathworks.com/help/matlab/ref/imresize.html)を参照してください。
 - **'particle_color'** ["Dark", "Bright" (default: "Dark")]  
 画像中の粒子の背景に対する相対的な明るさを指定します。例えば、背景が白、粒子が黒の場合、'Dark'をしています。
-- **'method'** ['Adaptive', 'Otsu' (default: "Adaptive")]  
-二値化方法を指定します。二値化方法の詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。
+- **'method'** ['Adaptive', 'Otsu' , 'Absolute', 'Edge', 'None'(default: "Adaptive")]  
+  _'Adaptive'_ ：画像を分割し、各領域に最適な値で二値化を行います。全体に明るさのむらがあるときに適しています。二値化方法の詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。  
+  _'Otsu'_：ヒストグラムに基づき、二値化を行います。画像に対して、粒子部分が大きいときに適しています。二値化方法の詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。  
+  _'Absolute'_：絶対値に基づき、二値化を行います。値は0-1で指定します。  
+  'Edge'：独自の二値化法です。半透明な粒子などに適しています。全体をCanny法でエッジを検出し、エッジのモルフォロジー処理により粒子形状を取得します。また、Otsu法と組み合わせることで、輪郭の細部の再現性を上げています。ただし、細部の構造がつぶれやすいので注意が必要です。感度はCanny法の検出感度で、下限値は0.03、上限値は指定可能で、デフォルトでは0.05を使用しています。  
+  'None'：何も処理を行いません。すでに二値化されている画像を入力するときに使用できます。ただし、二値化されているに見えてもRGB情報が残っている場合がありますので、使用前に画像のプロパティなどからご確認ください。  
+
 - **'adaptive_sensitivity'**, [0-1 (default: 0.35)]  
-二値化に使用する閾値を指定できます。二値化の方法が'adaptive'の場合は感度、'otsu'の場合は閾値として指定できます。詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。
+二値化に使用する閾値を指定できます。二値化の方法が'adaptive'の場合は感度、'absolute'の場合は閾値、'edge'の場合は、エッジ検出感度の上限値として指定できます。詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。
 - **'noise_thresholds'** [0-Inf (default: [490 Inf])] ($pix^2$)  
 粒子として検出する大きさの下限と上限を指定します。例えば、490-Infと指定した場合、 $490 pix^2$ 以下の粒子は無視されます。
 - **'ignore_particles_on_borders'** ["true", "false" (default: "true")]  
@@ -331,10 +336,14 @@ Rgrainsでは、粒子の解析を二値化した画像で行います。粒子�
 二値化のオプションは下記のとおりです。.
 - **'Particle_color'** ["Dark", "Bright" (default: "Dark")]  
 対象とする粒子の相対的な明るさを指定します。例えば、背景が白で粒子が黒色の場合は"Dark"を選択してください。
-- **'Method'** ['Adaptive', 'Otsu', 'None' (default: "Adaptive")]  
-二値化する方法を指定します。'Adaptive'は局所領域に基づく二値化, 'Otsu'は絶対値に基づく二値化, 'None'は何も処理を行いません。詳細については[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。
+- **'Method'** ['Adaptive', 'Otsu', 'Absolute', 'Edge', 'None' (default: "Adaptive")]  
+_'Adaptive'_ ：画像を分割し、各領域に最適な値で二値化を行います。全体に明るさのむらがあるときに適しています。二値化方法の詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。  
+  _'Otsu'_：ヒストグラムに基づき、二値化を行います。画像に対して、粒子部分が大きいときに適しています。二値化方法の詳細は[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。  
+  _'Absolute'_：絶対値に基づき、二値化を行います。値は0-1で指定します。  
+  'Edge'：独自の二値化法です。半透明な粒子などに適しています。全体をCanny法でエッジを検出し、エッジのモルフォロジー処理により粒子形状を取得します。また、Otsu法と組み合わせることで、輪郭の細部の再現性を上げています。ただし、細部の構造がつぶれやすいので注意が必要です。感度はCanny法の検出感度で、下限値は0.03、上限値は指定可能で、デフォルトでは0.05を使用しています。  
+  'None'：何も処理を行いません。すでに二値化されている画像を入力するときに使用できます。ただし、二値化されているに見えてもRGB情報が残っている場合がありますので、使用前にプロパティなどからご確認ください。  
 - **'Sensitivity'**, [0-1 (default: 0.35)]  
-二値化の際の閾値を指定します。'Adaptive'の場合はこの値を感度, 'Otsu'の場合は閾値として処理を行います。詳細については[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。
+二値化の際の閾値を指定します。'Adaptive'の場合はこの値を感度, 'Absolute'の場合は閾値、'Edge'の場合はエッジ検出の上限感度として処理を行います。詳細については[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を参照してください。
 - **'noise_thresholds'** [0-Inf (default: [490 Inf])] ($pix^2$)  
 粒子の面積($pix^2$)に基づいて、採用する下限と上限を指定できます。例えば、490-Infと指定した場合、 $490 pix^2$ 以下の粒子を無視して二値化します。細かなゴミなどの除去が可能です。
 - **'Image scale'** [0-Inf (default: 340)] ($pix/cm$)  
@@ -395,7 +404,7 @@ Rgrainsは円磨度の計算後、自動的に結果を右のスクリーンに�
 - **'Settings > Export > Save summary image'** ["true", "false", (default: "true")]  
 計測・計算結果をヒストグラムとして出力します。
 - **'Settings > Export > Save csv'** ["true", "false", (default: "true")]  
-計測・計算結果をテーブルデータとして出力します。
+計測・計算結果をテーブルデータとして出力します。画像から計算された粒子の平均L*a*b*も同時に出力できますが、正しい値を得るためには画像全体を均質な明るさにするとともに、事前に色を較正する必要があります。
 - **'Settings > Export > Save settings'** ["true", "false", (default: "false")]  
 Rgrainsで計測・計算に使用したすべてのパラメータ設定を画像ごとに出力します。バッチ処理の時、バッチごとにのみ設定ファイルを出力したいときは"false"のままで構いません。
 - **'Settings > Export > Save annotation[___]'** ["Roundness", "Circularity", "Major axis", "Minor axis" (default: "Roundness")]  
