@@ -129,11 +129,11 @@ Rgains requires binarisation to measure particle shape. Binarisation depends on 
 ```
 % set binarisation options
 rg.opts_binarise = struct('upconvert', true,...
-                          'particle_color', 'Dark',...
-                          'method', 'Otsu',...%['Adaptive', 'Otsu']
-                          'adaptive_sensitivity', 0.35,...
-                          'noise_thresholds', [490 Inf],...
-                          'ignore_particles_on_borders', true);
+                     'particle_color', 'Dark',...
+                             'method', 'Otsu',...%['Adaptive', 'Otsu', 'Absolute', 'Edge', 'None']
+               'adaptive_sensitivity', 0.35,...
+                   'noise_thresholds', [490 Inf],...
+        'ignore_particles_on_borders', true);
 
 % apply binarisation
 rg.binariseImage();
@@ -154,9 +154,13 @@ The supported options are as follows.
 To reduce the effects of image jaggies, Rgrains stretch(x2) and interpolate the image by using "[imresize](https://jp.mathworks.com/help/matlab/ref/imresize.html)" This process is not always necessary.
 - *'particle_color'* ["Dark", "Bright" (default: "Dark")]  
 Specifies the relative brightness of particles in the image to distinguish between background and particles.
-- *'method'* ['Adaptive', 'Otsu' (default: "Adaptive")]  
-Specifies the binarisation method. See link for more information.
-[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)
+- *'method'* ['Adaptive', 'Otsu', 'Absolute', 'Edge', 'None' (default: "Adaptive")]  
+  _'Adaptive'_: This method divides the image and performs binarisation using the optimal threshold for each region. See link for more information. [imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)  
+  _'Otsu'_: This method creates a histogram of the values of the image and binarises it using the overall optimal threshold. See link for more information. [imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)  
+  _'Absolute'_: This method performs binarisation based on a specified threshold.
+  _'Edge'_:  This method is a combination of Otsu method and Canny edge detection, and performs binarisation. Although fine structures are likely to be lost, it may be suitable for semitransparent particles.  
+  _'None'_:  This method does nothing.  
+
 - *'adaptive_sensitivity'*, [0-1 (default: 0.35)]  
 Specifies the binarisation threshold. See link for more information.
 [imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)
@@ -325,9 +329,11 @@ Rgains requires binarisation to measure particle shape. Pressing the Binarise bu
 The supported options are as follows.
 - *'Particle_color'* ["Dark", "Bright" (default: "Dark")]  
 Specifies the relative brightness of particles in the image to distinguish between background and particles.
-- *'Method'* ['Adaptive', 'Otsu' (default: "Adaptive")]  
-Specifies the binarisation method. See link for more information.
-[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)
+- *'Method'* ['Adaptive', 'Otsu', 'Absolute', 'Edge', 'None' (default: "Adaptive")]  
+'Adaptive'_: This method divides the image and performs binarisation using the optimal threshold for each region. See link for more information. [imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)  
+  _'Otsu'_: This method creates a histogram of the values of the image and binarises it using the overall optimal threshold. See link for more information. [imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)  
+  _'Absolute'_: This method performs binarisation based on a specified threshold.
+  _'Edge'_:  This method is a combination of Otsu method and Canny edge detection, and performs binarisation. Although fine structures are likely to be lost, it may be suitable for semitransparent particles.  
 - *'Sensitivity'*, [0-1 (default: 0.35)]  
 Specifies the binarisation threshold. See link for more information.
 [imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)
