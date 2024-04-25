@@ -292,9 +292,9 @@ Save fitted image in editable format of eps.
 - *'save_summary_image'* ["true", "false", (default: "true")]  
 Save statistical summary image in png.
 - *'save_csv'* ["true", "false", (default: "true")]  
-Save results table in csv.
+Save results table in csv. 
 - *'save_settings'* ["true", "false", (default: "true")]  
-Save calculation settings in csv.
+Save calculation settings in csv. The L*a*b* output is based on the RGB of the image. In order to obtain the correct L*a*b* value, it is necessary to make the entire image uniform in brightness and calibrate the colours in advance.
 
 ```
 % set export settings
