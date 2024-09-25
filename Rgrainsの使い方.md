@@ -25,7 +25,7 @@ Rgrainsは、画像中の粒子の輪郭抽出、形状解析、結果の出力�
 Rgrainsは画像内の粒子の形状を計測・計算することが可能です。この計測には二値化した画像を使用しておりますが、二値化した画像は粒子の輪郭を適切に再現している必要があります。二値化に適した画像の条件は、十分な解像度を持った画像(>300pix/cm)であること、全体の明るさが均質であること、被写界深度が十分高いこと、背景と粒子のコントラストが十分に大きいことが挙げられます。特に、長径は200pix以上であることが望ましいといえます。トレース台のようなバックライトの上に粒子を置いて撮影することで、明るさが均質で、コントラストが高い粒子の画像を得ることができます。最終的な二値化画像が流心の角を十分に表現できていれば、どのような撮影方法でも構いません。Rgrainsでは、入力された画像をMatlabの組み込み関数である[imbinarize](https://jp.mathworks.com/help/images/ref/imbinarize.html)を用いて二値化します。詳細はリンク先をご確認ください。
 
 ### 2.1. 面積、長径、短径(中間径)、アスペクト比、円形度
-Rgrainsでは、二値化後に各粒子とその周辺領域を切り出します。この時、'PCD normalisation'オプションが有効になっていると、この画像を外接円が指定した外接円の直径になるように画像をリサイズして正規化します。Rgrainsはこの画像からMatlabの組み込み関数[regionprops](https://jp.mathworks.com/help/images/ref/regionprops.html)を使用して面積、長径、短径(中間径)、アスペクト比を計算します。また円形度は、'Circularity_type'オプションが'legacy'の場合、4*pi*Area/Perimeter.^2で計算します。この結果は、R2022b以前と同じ結果が得られます。いっぽう、'Circularity_type'オプションが'new'の場合、[regionprops](https://jp.mathworks.com/help/images/ref/regionprops.html)を使用して、円形度を計算します。
+Rgrainsでは、二値化後に各粒子とその周辺領域を切り出します。この時、'PCD normalisation'オプションが有効になっていると、この画像を外接円が指定した外接円の直径になるように画像をリサイズして正規化します。Rgrainsはこの画像からMatlabの組み込み関数[regionprops](https://jp.mathworks.com/help/images/ref/regionprops.html)を使用して面積、長径、短径(中間径)、アスペクト比を計算します。また円形度は、'Circularity_type'オプションが'legacy'の場合、4*pi*Area/Perimeter.^2で計算します。この結果は、R2022b以前と等価です。いっぽう、'Circularity_type'オプションが'new'の場合、[regionprops](https://jp.mathworks.com/help/images/ref/regionprops.html)を使用して、円形度を計算します。
 
 ### 2.2.円磨度
 #### 2.2.1. 定義
