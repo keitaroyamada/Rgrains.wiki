@@ -179,7 +179,7 @@ rg.opts_roundness = struct('calc_roundness',true,...
                            'corner_sensitivity', 0.0170,...
                            'circle_precision', 0.9960,...
                            'image_scale', 340,...
-                           'PCD_normarisation', true,...
+                           'PCD_normalisation', true,...
                            'PCD_size', 200);
 
 %with showing progressbar
@@ -200,7 +200,7 @@ Sensitivity to detect convex corners from smooth contours.
 Fitting accuracy of the small circle that fits the detected convex corner.
 - *'image_scale'* [0-Inf (default: 340)] ($pix/cm$)  
 Rgrains returns results with dimensions such as area($cm^2$) and major axis($cm$) as well as dimensionless such as Roundness and aspect ratio. To give these results an actual length, it is necessary to give how many pixels 1 cm is.
-- *'PCD_normarisation'* ["true", "false" (default: "true")]  
+- *'PCD_normalisation'* ["true", "false" (default: "true")]  
 Too large a difference in particle size can affect calculation performance and results. To avoid this effect, normalise the particle image size using the particle's circumscribed circle diameter. This can be expected to improve fitting of small particles and speed up the process for large particles.
 - *'PCD_size'* [0-Inf (default: 200)] ($pix$)  
 The circumscribed circle diameter to be normalised. It is recommended to use a value of at least 200pix for the diameter of the circumscribed circle.
@@ -359,7 +359,7 @@ Parameters required to make a discrete edge composed of pixels a smooth function
 Sensitivity to detect convex corners from smooth contours.
 - *'Circle precision'* [0-1 (default: 0.9960)]  
 Fitting accuracy of the small circle that fits the detected convex corner.
-- *'Settings > Analysis > Apply PCD normarisation'* ["true", "false" (default: "true")]  
+- *'Settings > Analysis > Apply PCD normalisation'* ["true", "false" (default: "true")]  
 Too large a difference in particle size can affect calculation performance and results. To avoid this effect, normalise the particle image size using the particle's circumscribed circle diameter. This can be expected to improve fitting of small particles and speed up the process for large particles.
 - *'PCD threshold'* [0-Inf (default: 200)] ($pix$)  
 The circumscribed circle diameter to be normalised. It is recommended to use a value of at least 200pix for the diameter of the circumscribed circle.
