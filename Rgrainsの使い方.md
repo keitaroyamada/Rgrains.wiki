@@ -26,9 +26,9 @@ Rgrainsは、画像中の粒子の輪郭抽出、形状解析、結果の出力�
 
 Rgrainsは、画像内の粒子形状を計測・計算できます。この計測には二値化画像を使用しますが、二値化画像は粒子の輪郭を適切に再現している必要があります。二値化に適した画像の条件として、十分な解像度を持つこと、全体の明るさが均質であること、被写界深度が十分に深いこと、背景と粒子のコントラストが十分に大きいことが挙げられます。特に、粒子の長径は200 px以上であることが望ましいです。トレース台のようなバックライトの上に粒子を置いて撮影すると、明るさが均質で、コントラストの高い粒子シルエット画像を得ることができます。ただし、最終的な二値化画像が粒子の輪郭を十分に再現できていれば、撮影方法は問いません。Rgrainsでは、入力画像をMATLABの組み込み関数である [`imbinarize`](https://jp.mathworks.com/help/images/ref/imbinarize.html) を用いて二値化します。詳細はリンク先をご確認ください。
 
-### 2.1. 面積、長径、短径、アスペクト比、円形度
+### 2.1. 面積、長径、短径（中間径）、アスペクト比、円形度
 
-Rgrainsでは、二値化後に各粒子とその周辺領域を切り出します。このとき、`PCD_normalisation` オプションが有効になっている場合、粒子の外接円を計算し、外接円の直径が指定値になるように画像をリサイズして正規化します。Rgrainsは、この画像からMATLABの組み込み関数 [`regionprops`](https://jp.mathworks.com/help/images/ref/regionprops.html) を使用して、面積、長径、短径、アスペクト比を計算します。
+Rgrainsでは、二値化後に各粒子とその周辺領域を切り出します。このとき、`PCD_normalisation` オプションが有効になっている場合、粒子の外接円を計算し、外接円の直径が指定値になるように画像をリサイズして正規化します。Rgrainsは、この画像からMATLABの組み込み関数 [`regionprops`](https://jp.mathworks.com/help/images/ref/regionprops.html) を使用して、面積、長径、短径（中間径）、アスペクト比を計算します。
 
 円形度は、`circularity_type` オプションによって計算方法を選択できます。`circularity_type` が `"legacy"` の場合、円形度は `4*pi*Area/Perimeter.^2` により計算されます。この結果は、R2022b以前のMATLABの計算方法と等価です。一方、`circularity_type` が `"new"` の場合、[`regionprops`](https://jp.mathworks.com/help/images/ref/regionprops.html) を使用して円形度を計算します。
 
@@ -471,7 +471,7 @@ Rgrainsでは、粒子解析を二値化画像に基づいて行います。こ�
 >- **`Settings > Analysis > Apply PCD normalisation`** ["true", "false" (default: "true")]  
 >  処理する粒子のサイズが極端に異なると、結果や計算速度に影響が出る場合があります。この影響を避けるため、各粒子の外接円直径に基づいて粒子画像をリサイズし、正規化してから円磨度を計算します。この処理により、小さな粒子のフィッティング精度の向上と、大きな粒子の計算速度の向上が期待できます。この際、`Image scale` は内部で自動的に調整されるため、変更する必要はありません。
 >
->- **`PCD threshold`** [0–Inf (default: 200)] ($pix$)  
+>- **`PCD size`** [0–Inf (default: 200)] ($pix$)  
 >  正規化に使用する外接円直径を指定します。外接円の直径には、200 px以上の値を設定することを推奨します。
 
 #### 5.2.4. 結果の描画
@@ -551,8 +551,8 @@ Rgrainsは円磨度の計算後、自動的に結果を画面右側に描画し�
 - 二値化後の画像から円磨度を計算する方法、またはコアプログラムを引用する場合
   - Zheng, J., & Hryciw, R. D. (2015). Traditional soil particle sphericity, roundness and surface roughness by computational geometry. *Géotechnique*, 65(6), 494–506. https://www.icevirtuallibrary.com/doi/abs/10.1680/geot.14.P.192
 
->[!NOTE]
->RgrainsはVer. 4.11.0までは非公開バージョンです。Rgrains v5.0.0は、Rgrains v4.11.0のメソッドをカプセル化し、依存ツールボックスやライセンスを整理したものであり、主要なアルゴリズムに変更はありません。また、Rgrains v5.0.0はRgrains v4.11.0と同じ結果を返すことを確認しています。
+> [!NOTE]
+> RgrainsはVer. 4.11.0までは非公開バージョンです。Rgrains v5.0.0は、Rgrains v4.11.0のメソッドをカプセル化し、依存ツールボックスやライセンスを整理したものであり、主要なアルゴリズムに変更はありません。また、Rgrains v5.0.0はRgrains v4.11.0と同じ結果を返すことを確認しています。
 
 ---
 
