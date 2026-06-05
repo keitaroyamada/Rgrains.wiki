@@ -128,12 +128,12 @@ Rgains requires binarisation to measure particle shape. Binarisation depends on 
 
 ```
 % set binarisation options
-rg.opts_binarise = struct('upconvert', true,...
-                     'particle_color', 'Dark',...
-                             'method', 'Otsu',...%['Adaptive', 'Otsu', 'Absolute', 'Edge', 'None']
-               'adaptive_sensitivity', 0.35,...
-                   'noise_thresholds', [490 Inf],...
-        'ignore_particles_on_borders', true);
+rg.opts_binarise.upconvert            = true;
+rg.opts_binarise.particle_color       = 'Dark';
+rg.opts_binarise.method               = 'Otsu';
+rg.opts_binarise.adaptive_sensitivity = 0.35;
+rg.opts_binarise.noise_thresholds     = [490 Inf];
+rg.opts_binarise.ignore_particles_on_borders = true;
 
 % apply binarisation
 rg.binariseImage();
@@ -174,13 +174,15 @@ Roundness is calculated from the binarised image. See Methods of measuremnt and 
 
 ```
 %calculate roundness 
-rg.opts_roundness = struct('calc_roundness',true,...
-                           'trace_precision', 0.0600,...
-                           'corner_sensitivity', 0.0170,...
-                           'circle_precision', 0.9960,...
-                           'image_scale', 340,...
-                           'PCD_normalisation', true,...
-                           'PCD_size', 200);
+rg.opts_roundness.calc_roundness            = true;
+rg.opts_roundness.trace_precision           = 0.0600;
+rg.opts_roundness.corner_sensitivity        = 0.0170;
+rg.opts_roundness.circle_precision          = 0.9960;
+rg.opts_roundness.image_scale               = 340;
+rg.opts_roundness.PCD_normalisation         = true;
+rg.opts_roundness.PCD_size                  = 200;
+rg.opts_roundness.filter_inaccurate_outline = true;
+rg.opts_roundness.circularity_type          = 'legacy';
 
 %with showing progressbar
 f = uifigure();
@@ -202,8 +204,12 @@ Fitting accuracy of the small circle that fits the detected convex corner.
 Rgrains returns results with dimensions such as area($cm^2$) and major axis($cm$) as well as dimensionless such as Roundness and aspect ratio. To give these results an actual length, it is necessary to give how many pixels 1 cm is.
 - *'PCD_normalisation'* ["true", "false" (default: "true")]  
 Too large a difference in particle size can affect calculation performance and results. To avoid this effect, normalise the particle image size using the particle's circumscribed circle diameter. This can be expected to improve fitting of small particles and speed up the process for large particles.
-- *'PCD_size'* [0-Inf (default: 200)] ($pix$)  
-The circumscribed circle diameter to be normalised. It is recommended to use a value of at least 200pix for the diameter of the circumscribed circle.
+- *'PCD_size'* [0–Inf (default: 200)] ($pix$)  
+  The diameter of the circumscribed circle used for normalization. A value of at least 200 px is recommended.
+- *'filter_inaccurate_outline'* ["true", "false" (default: "false")]  
+  Whether to exclude particles with inaccurately detected outlines from the results (beta).
+- *'circularity_type'* ["legacy", "new" (default: "legacy")]  
+  The method used to calculate circularity. Select `"legacy"` to use the previous calculation method or `"new"` to use the updated method.
 
 #### 5.1.5. show the calculation results
 The calculated results are stored in "rprops" property but no direct access is required to view and export the results. To get the general results, please use "makeResultImage", "makeResultTable"  and "makeSummaryImage" methods. 
@@ -213,17 +219,18 @@ Draws an extracted edges or fitted circle on the image.
 
 ```
 %show results
-rg.opts_plot = struct('base_image','original',... %['original', 'bw']
-                      'colour_smoothed_particle_boundaries','magenta',...
-                      'thickness_smoothed_particle_boundaries',1.5,...
-                      'colour_max_inscribed_circle','red',...
-                      'thickness_max_inscribed_circle',1.5,...
-                      'colour_corner_circles','cyan',...
-                      'thickness_corner_circles',0.5,...
-                      'colour_info_text','yellow',...
-                      'font_size_info_text',15,...
-                      'font','Arial',...
-                      'plot_info','Particlenumber');
+rg.opts_plot.base_image                             = 'original';
+rg.opts_plot.colour_smoothed_particle_boundaries    = 'magenta';
+rg.opts_plot.thickness_smoothed_particle_boundaries = 1.5; 
+rg.opts_plot.colour_max_inscribed_circle            = 'red';
+rg.opts_plot.thickness_max_inscribed_circle         = 1.5;
+rg.opts_plot.colour_corner_circles                  = 'cyan';
+rg.opts_plot.thickness_corner_circles               = 0.5;
+rg.opts_plot.colour_info_text                       = 'yellow';
+rg.opts_plot.font_size_info_text                    = 15;
+rg.opts_plot.font                                   = 'Arial';
+rg.opts_plot.plot_info                              = 'Particlenumber';
+
 
 figure
 rg.makeResultImage(gca);
@@ -281,6 +288,24 @@ rg.makeSummaryImage(gca)
 
 #### 5.1.6. export the results
 Writes the calculation results as files. The supported options are as follows.
+```
+% set export settings
+rg.opts_export.save_bw_image     = true;
+rg.opts_export.save_fitted_image_with_No        = true;
+rg.opts_export.save_fitted_image_with_Roundness = true;
+rg.opts_export.save_fitted_image_vector         = true;
+rg.opts_export.save_summary_image               = true;
+rg.opts_export.save_csv                         = true;
+rg.opts_export.save_each_circles_csv            = true;
+rg.opts_export.save_annotation                  = true;
+rg.opts_export.save_edge_annotation             = true;
+rg.opts_export.annotation_target                = 'Roundness';
+rg.opts_export.save_settings                    = true;
+
+%export results
+[save_dir] =uigetdir();
+rg.export(save_dir)
+```
 - *'save_bw_image'* ["true", "false", (default: "true")]  
 Save binarised image in jpeg.
 - 'save_fitted_image_with_No'* ["true", "false", (default: "true")]  
@@ -295,21 +320,6 @@ Save statistical summary image in png.
 Save results table in csv. 
 - *'save_settings'* ["true", "false", (default: "true")]  
 Save calculation settings in csv. The L*a*b* output is based on the RGB of the image. In order to obtain the correct L*a*b* value, it is necessary to make the entire image uniform in brightness and calibrate the colours in advance.
-
-```
-% set export settings
-rg.opts_export = struct('save_bw_image',true,...
-                        'save_fitted_image_with_No',true,...
-                        'save_fitted_image_with_Roundness',true,...
-                        'save_fitted_image_vector',true,...
-                        'save_summary_image',true,...
-                        'save_csv',true,...
-                        'save_settings',true);
-
-%export results
-[save_dir] =uigetdir();
-rg.export(save_dir)
-```
 
 ### 5.2. GUI version
 
